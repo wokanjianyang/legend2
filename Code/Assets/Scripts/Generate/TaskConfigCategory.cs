@@ -22,9 +22,9 @@ namespace Game
             return null;
         }
 
-        public AchievementTaskConfig GetCurrent(int gid, Dictionary<int, bool> dict)
+        public AchievementTaskConfig GetCurrent(int gid, int lk, Dictionary<int, bool> dict)
         {
-            AchievementTaskConfig config = this.list.Where(m => m.GroupId == gid && !dict.ContainsKey(m.Id)).OrderBy(m => m.Sort).FirstOrDefault();
+            AchievementTaskConfig config = this.list.Where(m => m.GroupId == gid && m.LinkId == lk && !dict.ContainsKey(m.Id)).OrderBy(m => m.Sort).FirstOrDefault();
             return config;
         }
 

@@ -87,7 +87,7 @@ public class Dialog_Attr : MonoBehaviour, IBattleLife
             AttributeEnum.GoldIncrea, AttributeEnum.ExpIncrea,
             AttributeEnum.QualityIncrea, AttributeEnum.BurstIncrea,
             //AttributeEnum.SkillSuitCount, AttributeEnum.SkillBattleNumber,
-            //AttributeEnum.SkillLevelRise,
+            AttributeEnum.BurstMul,
             //AttributeEnum.PetBattleLimit, AttributeEnum.PetOnLimit,
         };
 

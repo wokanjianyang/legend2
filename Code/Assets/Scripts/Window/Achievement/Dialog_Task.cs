@@ -78,12 +78,24 @@ public class Dialog_Task : MonoBehaviour
 
         User user = User_Data_Manager.Data;
 
-        AchievementTaskConfig config = AchievementTaskConfigCategory.Instance.GetCurrent(gid, user.TaskLog);
+        AchievementTaskGroupConfig gc = AchievementTaskGroupConfigCategory.Instance.Get(gid);
 
-        if (config != null)
+        int tc = 0;
+
+        for (int i = 0; i < gc.Links.Length; i++)
+        {
+            AchievementTaskConfig config = AchievementTaskConfigCategory.Instance.GetCurrent(gid, gc.Links[i], user.TaskLog);
+
+            if (config != null)
+            {
+                tc++;
+                BuildItem(config);
+            }
+        }
+
+        if (tc > 0)
         {
             Tf_Complete.gameObject.SetActive(false);
-            BuildItem(config);
         }
         else
         {

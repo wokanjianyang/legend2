@@ -48,7 +48,7 @@ namespace Game
 
             {nameof(AttributeEnum.Strong), "韧性" },
             {nameof(AttributeEnum.Protect), "绝对减伤" },
-            {nameof(AttributeEnum.BurstMul), "多次掉落" },
+            {nameof(AttributeEnum.BurstMul), "鞭尸概率" },
             {nameof(AttributeEnum.RateExp), "经验增幅" },
             {nameof(AttributeEnum.RateGold), "金币增幅" },
             {nameof(AttributeEnum.RateBurst), "爆率增幅" },

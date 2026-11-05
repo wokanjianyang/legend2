@@ -207,19 +207,18 @@ namespace Game
 
         private void MakeReward(DeadRewarddEvent dead)
         {
-            //Log.Info("Monster :" + this.ToString() + " dead");
+            BuildReword(false);
 
-            for (int i = 0; i < ConfigHelper.TestRate + 30; i++)
+            double rs = User_Data_Manager.Data.AttributeBonus.CalPanelTotalAttr(AttributeEnum.BurstMul);
+            int bm = MathHelper.RandomBurstMul(rs);
+
+            for (int i = 0; i < bm; i++)
             {
-
+                BuildReword(true);
             }
-            BuildReword();
-
-            //存档
-            //UserData.Save();
         }
 
-        private void BuildReword()
+        private void BuildReword(bool isBurstMul)
         {
             User user = User_Data_Manager.Data;
 
@@ -261,23 +260,14 @@ namespace Game
                 //int itemCount = MathHelper.RandomBurstMul(rs);
             }
 
-            int itemCount = 0;
-
             bool showMessage = QualityConfigHelper.GetMaxColor(items) >= AppHelper.SetData.InfoColor;
             if (showMessage)
             {
                 GameProcessor.Inst.EventCenter.Raise(new BattleMsgEvent()
                 {
                     Type = RuleType,
-                    Message = BattleMsgHelper.BuildMonsterDeadMessage(this, exp, gold, items, itemCount, kc)
+                    Message = BattleMsgHelper.BuildMonsterDeadMessage(this, exp, gold, items, isBurstMul, kc)
                 });
-            }
-
-            if (itemCount > 0)
-            {
-                exp += exp * itemCount;
-                gold += gold * itemCount;
-                items.AddRange(ItemHelper.BurstMulNew(items, itemCount, qualityRise));
             }
 
             //首先提交图鉴

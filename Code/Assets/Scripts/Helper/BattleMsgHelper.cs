@@ -6,25 +6,18 @@ namespace Game
 {
     public class BattleMsgHelper
     {
-        public static string BuildMonsterDeadMessage(APlayer monster, double exp, double gold, List<Item> Drops, int burstMul, double killCount)
+        public static string BuildMonsterDeadMessage(APlayer monster, double exp, double gold, List<Item> Drops, bool burstMul, double killCount)
         {
             string drops = "";
 
-            if (burstMul > 0)
-            {
-                drops += "<color=#EE4444>连爆+" + burstMul + "</color>";
-            }
-
-            burstMul += 1;
-
             if (exp > 0)
             {
-                drops += ",经验+" + StringHelper.FormatNumber(exp * burstMul);
+                drops += ",经验+" + StringHelper.FormatNumber(exp);
             }
 
             if (gold > 0)
             {
-                drops += ",金币+" + StringHelper.FormatNumber(gold * burstMul);
+                drops += ",金币+" + StringHelper.FormatNumber(gold);
             }
             if (killCount > 0)
             {
@@ -37,16 +30,26 @@ namespace Game
                 foreach (var drop in Drops)
                 {
                     string qt = "";
-                    if (drop.Temp_Number > 1 || burstMul > 1)
+                    if (drop.Temp_Number > 1)
                     {
-                        qt = "*" + drop.Temp_Number * burstMul;
+                        qt = "*" + drop.Temp_Number;
                     }
 
                     drops += $"<color=#{QualityConfigHelper.GetQualityColor(drop.GetQuality())}>[{drop.GetName()}]</color>" + qt;
                 }
             }
 
-            string message = $"<color=#{QualityConfigHelper.GetQualityColor(monster.Quality)}>[{monster.Name}]</color><color=white>死亡{drops}</color>";
+            string deads = "";
+            if (burstMul)
+            {
+                deads += "<color=#EE4444>鞭尸" + "</color>";
+            }
+            else
+            {
+                deads += "死亡";
+            }
+
+            string message = $"<color=#{QualityConfigHelper.GetQualityColor(monster.Quality)}>[{monster.Name}]</color><color=white>{deads}{drops}</color>";
 
             return message;
         }

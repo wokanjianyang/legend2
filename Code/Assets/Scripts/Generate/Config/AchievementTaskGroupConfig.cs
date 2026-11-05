@@ -84,6 +84,9 @@ namespace Game
 		/// <summary>RequireLevel</summary>
 		[ProtoMember(3)]
 		public int RequireLevel { get; set; }
+		/// <summary>Links</summary>
+		[ProtoMember(4)]
+		public int[] Links { get; set; }
 
 	}
 }

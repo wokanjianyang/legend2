@@ -106,12 +106,13 @@ namespace Game
         {
             User user = User_Data_Manager.Data;
             double cd = user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.Cd);
+            int riseLevel = (int)(user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.SkillLevelRise));
 
             //º”‘ÿººƒ‹
             for (int i = 0; i < Self.Skills.Count; i++)
             {
                 SkillData skillData = new SkillData(Self.Skills[i].Key, i);
-                skillData.MagicLevel.Data = Self.Skills[i].Value.Data;
+                skillData.MagicLevel.Data = Self.Skills[i].Value.Data + riseLevel;
 
                 List<SkillRune> runeList = user.GetRuneList(skillData.SkillId);
 

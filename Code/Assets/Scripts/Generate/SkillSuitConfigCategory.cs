@@ -8,9 +8,9 @@ namespace Game
     public partial class SkillSuitConfigCategory
     {
 
-        public SkillSuitConfig RandomSuit(int skillId, int quality, int seed)
+        public SkillSuitConfig RandomSuit(int skillId, int cycle, int quality, int seed)
         {
-            List<SkillSuitConfig> tempList = this.list.Where(m => m.SkillId == skillId && m.StartQuality <= quality && quality <= m.EndQuality).ToList();
+            List<SkillSuitConfig> tempList = this.list.Where(m => m.SkillId == skillId && m.StartCycle <= cycle && cycle <= m.EndCycle && m.StartQuality <= quality && quality <= m.EndQuality).ToList();
 
             if (tempList.Count == 1)
             {

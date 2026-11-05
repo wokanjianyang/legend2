@@ -21,7 +21,7 @@ namespace Game
             {
                 return BuildCycle1(config, qualityRise, seed);
             }
-            if (config.Cycle >= 2)
+            if (config.Cycle >= 2 && config.Cycle <= 9)
             {
                 Item item = BuildCycle1(config, qualityRise, seed);
                 item.Layer = layer;
@@ -75,7 +75,7 @@ namespace Game
 
                 if (quality >= 4)
                 {
-                    suitId = SkillSuitConfigCategory.Instance.RandomSuit(runeConfig.SkillId, quality, seed).Id;
+                    suitId = SkillSuitConfigCategory.Instance.RandomSuit(runeConfig.SkillId, config.Cycle, quality, seed).Id;
                 }
             }
 
@@ -129,7 +129,7 @@ namespace Game
 
             runeId = runeConfig.Id;
 
-            suitId = SkillSuitConfigCategory.Instance.RandomSuit(runeConfig.SkillId, quality, 0).Id;
+            suitId = SkillSuitConfigCategory.Instance.RandomSuit(runeConfig.SkillId, config.Cycle, quality, 0).Id;
 
             Equip item = new Equip(configId, runeId, suitId, quality);
             item.Init(0);

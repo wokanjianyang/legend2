@@ -464,6 +464,9 @@ namespace Game
                 case RuleType.Myth:
                     this.BattleRule = new BattleRule_Myth(param);
                     break;
+                case RuleType.Seal:
+                    this.BattleRule = new BattleRule_Seal(param);
+                    break;
                 case RuleType.World:
                     this.BattleRule = new BattleRule_World(param);
                     break;
@@ -802,6 +805,26 @@ namespace Game
             {
                 this.AutoStartMap(ruleType);
             }
+            else if (ruleType == RuleType.Seal && AppHelper.SetData.Seal_Auto)
+            {
+                //判断卷轴
+                long c = user.GetBagItemCount(ItemHelper.Seal_Ticket);
+                if (c <= 0)
+                {
+                    GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "铭文卷轴数量不足", ToastType = ToastTypeEnum.Failure });
+                }
+                else
+                {
+                    GameProcessor.Inst.EventCenter.Raise(new SystemUseEvent()
+                    {
+                        Type = ItemType.Material,
+                        ItemId = ItemHelper.Seal_Ticket,
+                        Quantity = 1
+                    });
+
+                    this.AutoStartMap(ruleType);
+                }
+            }
             else  //不自动挑战的，就自动回到主线副本
             {
                 Inst.EventCenter.Raise(new ChangeMainMapEvent() { Type = RuleType.Normal, MapId = AppHelper.CurrentMapId });
@@ -859,6 +882,9 @@ namespace Game
                     break;
                 case RuleType.Myth:
                     Inst.EventCenter.Raise(new ChangeMainMapEvent() { Type = RuleType.Myth });
+                    break;
+                case RuleType.Seal:
+                    Inst.EventCenter.Raise(new ChangeMainMapEvent() { Type = RuleType.Seal, MapId = AppHelper.SealMapId });
                     break;
                 case RuleType.Shengxiao:
                     this.EventCenter.Raise(new ShengxiaoStartEvent() { Id = AppHelper.Shengxiao_Id });

@@ -151,6 +151,8 @@ namespace Game
         public static int Legacy_Stone = 5005; //传世精华
         public static int Equip_Legend = 5006; //传奇精华
         public static int Shuye1 = 5007; //书页
+
+        public static int Seal_Ticket = 6001; //铭文卷轴
         public static int SpecialId_Wing_Stone = 8301; //凤凰之羽
 
         public static int SpecialId_Level_Stone = 7001; //等级丹
@@ -162,7 +164,6 @@ namespace Game
         //--------old
         public static int SpecialId_SoulRingShard = 4001; //魂环碎片
         public static int SpecialId_Copy_Ticket = 4003; //装备副本卷
-        public static int SpecialId_Boss_Ticket = 4004; //BOSS挑战卷
         public static int SpecialId_Exclusive_Stone = 4005; //专属碎片
 
 

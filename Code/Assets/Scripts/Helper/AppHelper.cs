@@ -20,6 +20,7 @@ namespace Game
         public static int CurrentMapId = 1;
 
         public static int DefendLevel = 0;
+        public static int SealMapId = 0;
 
         public static int EquipType = 1;
 

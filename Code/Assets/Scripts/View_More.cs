@@ -30,6 +30,9 @@ namespace Game
 
         public Button Btn_Infinite;
 
+        public Button Btn_Seal;
+        public Dialog_Seal_Copy Item_Seal;
+
         public Text Txt_Limit;
 
         void Start()
@@ -40,6 +43,7 @@ namespace Game
             Btn_Defend.onClick.AddListener(OnClick_Defend);
             Btn_Infinite.onClick.AddListener(OnClick_Infinite);
             Btn_Mtyh.onClick.AddListener(OnClick_Myth);
+            Btn_Seal.onClick.AddListener(OnClick_Seal);
         }
 
         void OnEnable()
@@ -83,11 +87,6 @@ namespace Game
             this.ItemMaterial.gameObject.SetActive(true);
         }
 
-        private void OnClick_Myth()
-        {
-            this.ItemMyth.gameObject.SetActive(true);
-        }
-
         private void OnClick_Babel()
         {
             User user = User_Data_Manager.Data;
@@ -122,6 +121,18 @@ namespace Game
             this.ItemLegacy.gameObject.SetActive(true);
         }
 
+        private void OnClick_Myth()
+        {
+            User user = User_Data_Manager.Data;
+            if (user.MagicLevel.Data < 35)
+            {
+                GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "35级才解锁", ToastType = ToastTypeEnum.Failure });
+                return;
+            }
+            this.ItemMyth.gameObject.SetActive(true);
+        }
+
+
         private void OnClick_Infinite()
         {
             User user = User_Data_Manager.Data;
@@ -146,6 +157,18 @@ namespace Game
 
             GameProcessor.Inst.EventCenter.Raise(new ChangeMainMapEvent() { Type = RuleType.Infinite });
 
+        }
+
+        private void OnClick_Seal()
+        {
+            User user = User_Data_Manager.Data;
+            if (user.MagicLevel.Data < 45)
+            {
+                GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "45级才解锁", ToastType = ToastTypeEnum.Failure });
+                return;
+            }
+
+            this.Item_Seal.gameObject.SetActive(true);
         }
 
         public void HideItem()

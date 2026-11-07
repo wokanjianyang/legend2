@@ -115,6 +115,7 @@ namespace Game
         Material2 = 22,//强化副本
         Material3 = 23,//黑铁副本
         Myth = 24, //神话副本
+        Seal = 25, //封印塔
 
         PetWear = 100,  //上阵宠物
         PetTotal = 101,  //累计获取宠物数量

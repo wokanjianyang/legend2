@@ -27,6 +27,7 @@ namespace Game
         Defend,
         Materail,
         Myth,
+        Seal,
 
         HeroPhantom,
         Mine,

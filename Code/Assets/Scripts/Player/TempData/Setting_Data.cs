@@ -19,6 +19,8 @@ namespace Game
 
         public bool Myth_Auto { get; set; } = true;
 
+        public bool Seal_Auto { get; set; } = true;
+
         public IDictionary<int, bool> BossOpen { get; set; } = new Dictionary<int, bool>();
 
         public Setting_Data()

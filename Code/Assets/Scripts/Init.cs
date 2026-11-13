@@ -80,6 +80,7 @@ public class Init : MonoBehaviour
                 "Window/Ring/Dialog_Ring",
                 "Window/Wing/Dialog_Wing",
                 "Window/Talent/Dialog_Talent",
+                "More/Seal/Dialog_Seal",
             }
         },
         {

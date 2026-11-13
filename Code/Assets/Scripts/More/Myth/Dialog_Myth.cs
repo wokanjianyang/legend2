@@ -48,8 +48,6 @@ public class Dialog_Myth : MonoBehaviour
 
         this.Init();
         //this.ChangePanel(1);
-
-        User_Data_Manager.Data.MythData.Check();
     }
 
     private void OnEnable()
@@ -85,7 +83,7 @@ public class Dialog_Myth : MonoBehaviour
         this.gameObject.SetActive(true);
 
         User user = User_Data_Manager.Data;
-        user.MaterailData.Check();
+        user.MythData.Check();
 
         GameObject ItemPrefab = Resources.Load<GameObject>("Prefab/More/Myth/Item_Myth");
 

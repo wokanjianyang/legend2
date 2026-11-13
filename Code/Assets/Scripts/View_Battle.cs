@@ -191,9 +191,11 @@ namespace Game
             }
             else if (e.Type == RuleType.Seal)
             {
+                int mapId = (int)user.GetAchievementProgeress(AchievementProType.Seal) + e.MapId - 1;
+
                 Dictionary<string, object> param = new Dictionary<string, object>();
                 param.Add("MapTime", TimeHelper.ClientNowSeconds());
-                param.Add("MapId", e.MapId);
+                param.Add("MapId", mapId);
 
                 GameProcessor.Inst.DelayAction(0.1f, () =>
                 {
@@ -201,7 +203,7 @@ namespace Game
                     GameProcessor.Inst.LoadMap(RuleType.Seal, this.transform, param);
                 });
 
-                this.Txt_MapName.text = "铭文之塔" + e.MapId + "层";
+                this.Txt_MapName.text = "铭文之塔" + mapId + "层";
             }
             else if (e.Type == RuleType.Babel)
             {

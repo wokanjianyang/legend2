@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using Game.Data;
 
 public class BattleRule_Seal : ABattleRule
 {
@@ -60,7 +61,7 @@ public class BattleRule_Seal : ABattleRule
         {
             for (int i = 0; i < LayerCount[CurrentLayer - 1]; i++)
             {
-                var enemy = new Monster_Myth(MapId, CurrentLayer);
+                var enemy = new Monster_Seal(MapId, CurrentLayer);
                 GameProcessor.Inst.PlayerManager.LoadMonster(enemy);
             }
 
@@ -96,12 +97,33 @@ public class BattleRule_Seal : ABattleRule
             }
         }
 
-        List<Item> items = new List<Item>();
+        Dictionary<int, int> drops = SealConfigCategory.Instance.Build(this.MapId, user.DropPity.GetPity(DropPityData.Type_Seal, DropPityData.Type_Seal_Rate));
 
+        foreach (var sp in drops)
+        {
+            user.SaveSealLevel(sp.Key, sp.Value);
+        }
 
-        GameProcessor.Inst.EventCenter.Raise(new HeroBagUpdateEvent() { ItemList = items });
+        GameProcessor.Inst.EventCenter.Raise(new BattleMsgEvent()
+        {
+            Type = RuleType.Normal,
+            Message = buildMessage(drops)
+        });
+    }
 
+    private string buildMessage(Dictionary<int, int> drops)
+    {
         string message = "铭文之塔" + this.MapId + "层通关奖励：";
+
+        foreach (var sp in drops)
+        {
+            SealConfig config = SealConfigCategory.Instance.Get(sp.Key);
+
+            string qt = sp.Value > 1 ? "*" + sp.Value : "";
+            message += $"<color=#{QualityConfigHelper.GetQualityColor(config.Quality)}>[{config.Name}]</color>" + qt;
+        }
+
+        return message;
     }
 
     public override void CheckGameResult()

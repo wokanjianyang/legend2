@@ -66,6 +66,10 @@ namespace Game
         public Infinite_Data InfinData { get; set; } = new Infinite_Data();
 
         public Dictionary<int, MagicData> WingDict { get; } = new Dictionary<int, MagicData>();
+
+        public DropPityData DropPity { get; set; } = new DropPityData();
+
+        public IDictionary<int, MagicData> SealData { get; set; } = new Dictionary<int, MagicData>();
         //---------cal function
         public int GetExclusiveLevel(int id)
         {
@@ -2220,6 +2224,26 @@ namespace Game
             }
 
             WingDict[part].Data++;
+        }
+
+        public void SaveSealLevel(int id, int level)
+        {
+            if (!SealData.ContainsKey(id))
+            {
+                SealData[id] = new MagicData();
+            }
+
+            SealData[id].Data += level;
+        }
+
+        public int GetSealLevel(int id)
+        {
+            if (!SealData.ContainsKey(id))
+            {
+                SealData[id] = new MagicData();
+            }
+
+            return (int)SealData[id].Data;
         }
     }
 }

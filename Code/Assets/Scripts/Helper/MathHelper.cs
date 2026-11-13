@@ -164,6 +164,21 @@ namespace Game
             return array.Length - index;
         }
 
+        public static int PickIndex(int[] weights)
+        {
+            var total = 0;
+            foreach (var w in weights) total += w;          // 10+30+50+10+20+30 = 150
+
+            var r = RandomHelper.RandomNumber(0, total);              // 取 [0,150) 的整数
+
+            var acc = 0;
+            for (var i = 0; i < weights.Length; i++)
+            {
+                acc += weights[i];                          // 累加：10,40,90,100,120,150
+                if (r < acc) return i;                       // 落在哪个区间就返回哪个下标
+            }
+            return weights.Length - 1;
+        }
 
         public static int GetMiddleNumber(int a, int b, int c)
         {

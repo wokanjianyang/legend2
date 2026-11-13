@@ -60,15 +60,15 @@ public class Dialog_Seal_Copy : MonoBehaviour
             Txt_Info_1.text = (cp - 1) + "层（上一难度）";
         }
 
-        if (cp > 0)
-        {
-            Btn_Start_2.gameObject.SetActive(false);
-            Txt_Info_2.text = Math.Max(cp, 1) + "层（当前难度）";
-        }
-        else
+        if (cp < 0)
         {
             Btn_Start_2.gameObject.SetActive(false);
             Txt_Info_2.text = "没有挑战记录";
+        }
+        else
+        {
+            Btn_Start_2.gameObject.SetActive(true);
+            Txt_Info_2.text = Math.Max(cp, 1) + "层（当前难度）";
         }
 
 

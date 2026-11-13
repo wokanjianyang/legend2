@@ -18,7 +18,7 @@ namespace Game
 
         void Awake()
         {
-            Btn_Close.onClick.AddListener(OnClick_Cancle);
+            //Btn_Close.onClick.AddListener(OnClick_Cancle);
         }
 
         public void OnBattleStart()

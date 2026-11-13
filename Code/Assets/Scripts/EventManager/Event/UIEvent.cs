@@ -37,6 +37,7 @@ namespace Game
         Wing = 9,
         Legend,
         Talent,
+        Seal,
     }
     //--------------------------old--------------------------- 
 

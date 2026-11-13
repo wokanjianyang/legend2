@@ -18,7 +18,7 @@ namespace Game
         public Button Btn_Ring;
         public Button Btn_Wing;
         public Button Btn_Legend;
-
+        public Button Btn_Seal;
         public int Order => (int)ComponentOrder.Dialog;
 
         void Start()
@@ -29,6 +29,7 @@ namespace Game
             Btn_Ring.onClick.AddListener(OnClick_Ring);
             Btn_Wing.onClick.AddListener(OnClick_Wing);
             Btn_Legend.onClick.AddListener(OnClick_Legend);
+            Btn_Seal.onClick.AddListener(OnClick_Seal);
         }
 
 
@@ -69,6 +70,13 @@ namespace Game
             this.gameObject.SetActive(false);
 
             GameProcessor.Inst.EventCenter.Raise(new OpenDialogEvent() { Type = DialogType.Legend });
+        }
+
+        private void OnClick_Seal()
+        {
+            this.gameObject.SetActive(false);
+
+            GameProcessor.Inst.EventCenter.Raise(new OpenDialogEvent() { Type = DialogType.Seal });
         }
     }
 }

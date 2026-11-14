@@ -28,7 +28,7 @@ namespace Game.Data
         }
 
         public static int Type_Seal = 1; //铭文金色保底Key
-        public static int Type_Seal_Rate = 20; //铭文金色保底概率
+        public static int Type_Seal_Rate = 10; //铭文金色保底概率
     }
 
     public class DropPityItem

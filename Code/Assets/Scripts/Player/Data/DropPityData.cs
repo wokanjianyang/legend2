@@ -56,17 +56,17 @@ namespace Game.Data
 
             bool ret = false;
 
-            if (Total / Rate < Number - 3)
+            if ((Number * 1.2) < (Total / Rate))
             { //出货率低于预期水平，则必定出货
                 ret = true;
             }
-            else if (Total / Rate > Number + 3)
+            else if ((Number * 0.9) > (Total / Rate))
             { //出货率高于预期水平，则必定不出货
                 ret = false;
             }
             else
             {  //正常水平，则随机出货
-                ret = RandomHelper.RandomDropRate(10);
+                ret = RandomHelper.RandomDropRate(Rate);
             }
 
             if (ret)

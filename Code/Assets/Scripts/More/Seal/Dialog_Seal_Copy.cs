@@ -19,6 +19,8 @@ public class Dialog_Seal_Copy : MonoBehaviour
     public Button Btn_Start_3;
     public Text Txt_Info_3;
 
+    public Toggle tg_Auto;
+
     public int Order => (int)ComponentOrder.Dialog;
 
     void Awake()
@@ -32,6 +34,14 @@ public class Dialog_Seal_Copy : MonoBehaviour
 
     private void Start()
     {
+        tg_Auto.onValueChanged.AddListener((isOn) =>
+        {
+            AppHelper.SetData.Seal_Auto = isOn;
+            User_Data_Manager.SettingSave();
+        });
+
+        tg_Auto.isOn = AppHelper.SetData.Seal_Auto;
+
         User user = User_Data_Manager.Data;
         user.LegacyData.Check();
     }
@@ -89,6 +99,8 @@ public class Dialog_Seal_Copy : MonoBehaviour
         this.gameObject.SetActive(false);
 
         User user = User_Data_Manager.Data;
+
+        AppHelper.SealMapId = type;
 
         //ÅÐ¶Ï¾íÖá
         long c = user.GetBagItemCount(ItemHelper.Seal_Ticket);

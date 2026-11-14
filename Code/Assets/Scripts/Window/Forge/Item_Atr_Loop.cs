@@ -30,13 +30,11 @@ namespace Game
 
         public void SetContent(int atrId, double atrVue, long lpLevel, long currentLevel)
         {
-            string txt = " + " + StringHelper.FormatAttrValueText(atrId, atrVue);
-
             long level = currentLevel / lpLevel;
 
+            string txt = " + " + StringHelper.FormatAttrValueText(atrId, atrVue * level);
 
-            txt += "（每" + lpLevel + "级+" + StringHelper.FormatAttrValueText(atrId, atrVue * level) + "）";
-
+            txt += "（每" + lpLevel + "级+" + StringHelper.FormatAttrValueText(atrId, atrVue) + "）";
 
             this.Txt_Name.text = StringHelper.FormatAttrValueName(atrId);
             this.Txt_Attr.text = txt;

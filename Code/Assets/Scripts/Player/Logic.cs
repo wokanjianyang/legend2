@@ -155,7 +155,6 @@ namespace Game
                         case RuleType.MainStage:
                         case RuleType.Babel:
                         case RuleType.Myth:
-                        case RuleType.Seal:
                             break;
                         default:
                             StartCoroutine(this.AutoResurrection());
@@ -170,7 +169,6 @@ namespace Game
                         case RuleType.MainStage:
                         case RuleType.Babel:
                         case RuleType.Myth:
-                        case RuleType.Seal:
                             break;
                         default:
                             StartCoroutine(this.AutoResurrection());

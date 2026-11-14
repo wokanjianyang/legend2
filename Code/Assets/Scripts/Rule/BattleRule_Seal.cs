@@ -75,7 +75,7 @@ public class BattleRule_Seal : ABattleRule
         {
             this.Start = false;
 
-            GameProcessor.Inst.EventCenter.Raise(new BattleMsgEvent() { Type = RuleType.Seal, Message = "挑战通关！" });
+            //GameProcessor.Inst.EventCenter.Raise(new BattleMsgEvent() { Type = RuleType.Seal, Message = "挑战通关！" });
 
             BuildReward(MapId);
 
@@ -109,6 +109,9 @@ public class BattleRule_Seal : ABattleRule
             Type = RuleType.Normal,
             Message = buildMessage(drops)
         });
+
+        //更新战力
+        GameProcessor.Inst.UpdateInfo();
     }
 
     private string buildMessage(Dictionary<int, int> drops)

@@ -719,6 +719,17 @@ namespace Game
                 }
             }
 
+            //铭文
+            foreach (var sp in SealData)
+            {
+                SealConfig sealConfig = SealConfigCategory.Instance.Get(sp.Key);
+
+                foreach (KeyValuePair<int, double> a in sealConfig.GetTotalAtrList(sp.Value.Data))
+                {
+                    AttributeBonus.SetAttr((AttributeEnum)a.Key, attrKey++, a.Value);
+                }
+            }
+
             //net属性
             Loading_Data ldData = User_Data_Manager.NetData;
             if (ldData != null && ldData.AtrList.Count > 0)
@@ -730,8 +741,6 @@ namespace Game
                     AttributeBonus.SetAttr((AttributeEnum)(atrId), attrKey++, vue);
                 }
             }
-
-
 
             //技能属性
             foreach (var sp in User_Data.GetSkills())
@@ -780,6 +789,20 @@ namespace Game
             List<int> skillList = this.EquipPanelList[EquipPanelIndex].Where(m => m.Value.SkillRuneConfig != null && m.Value.SkillRuneConfig.SkillId == skillId).Select(m => m.Value.SkillRuneConfig.Id).ToList();
 
             //list.AddRange(SkillRuneConfigCategory.Instance.GetAllRune(skillId, 2)); //测试代码，给技能加上所有词条 test
+            //计算铭文的词条加成
+            foreach (var sp in SealData)
+            {
+                SealConfig sealConfig = SealConfigCategory.Instance.Get(sp.Key);
+                if (sealConfig.SkillId == skillId && sealConfig.RuneType == 1)
+                {
+                    int rc = Math.Min((int)sp.Value.Data / sealConfig.RuneRequireLevel, sealConfig.RuneMaxLevel);
+
+                    for (int r = 0; r < rc; r++)
+                    {
+                        skillList.Add(sealConfig.RuneId);
+                    }
+                }
+            }
 
             //金装词条
 
@@ -821,6 +844,22 @@ namespace Game
             //计算装备的套装加成
             List<SkillSuitConfig> skillList = this.EquipPanelList[EquipPanelIndex].Where(m => m.Value.SkillSuitConfig != null && m.Value.SkillSuitConfig.SkillId == skillId).Select(m => m.Value.SkillSuitConfig).ToList();
 
+            //计算铭文的词条加成
+            foreach (var sp in SealData)
+            {
+                SealConfig sealConfig = SealConfigCategory.Instance.Get(sp.Key);
+                if (sealConfig.SkillId == skillId && sealConfig.RuneType == 2)
+                {
+                    int rc = Math.Min((int)sp.Value.Data / sealConfig.RuneRequireLevel, sealConfig.RuneMaxLevel);
+
+                    for (int r = 0; r < rc; r++)
+                    {
+                        SkillSuitConfig suitConfig = SkillSuitConfigCategory.Instance.Get(sealConfig.RuneId);
+                        skillList.Add(suitConfig);
+                    }
+                }
+            }
+
             var suitGroup = skillList.GroupBy(m => m.Id);
 
             foreach (var suitItem in suitGroup)
@@ -831,6 +870,7 @@ namespace Game
                     list.Add(suit);
                 }
             }
+
 
             //list.AddRange(SkillSuitConfigCategory.Instance.GetAllSuit(skillId, 10)); //测试代码，给技能加上所有词条 test
 

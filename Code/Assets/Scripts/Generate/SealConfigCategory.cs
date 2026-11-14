@@ -55,4 +55,30 @@ namespace Game
 
 
     }
+
+    public partial class SealConfig
+    {
+        public List<KeyValuePair<int, double>> GetTotalAtrList(long level)
+        {
+            List<KeyValuePair<int, double>> list = new List<KeyValuePair<int, double>>();
+
+            level = Math.Min(level, this.MaxLevel);
+
+            if (level > 0)
+            {
+                //普通属性
+                for (int i = 0; i < AtrIdList.Length; i++)
+                {
+                    list.Add(new KeyValuePair<int, double>(AtrIdList[i], AtrVueList[i] * level));
+                }
+
+                //特殊属性
+                long lpLevel = level / LpAtrVueRequire;
+
+                list.Add(new KeyValuePair<int, double>(LpAtrId, LpAtrVue * lpLevel));
+            }
+
+            return list;
+        }
+    }
 }

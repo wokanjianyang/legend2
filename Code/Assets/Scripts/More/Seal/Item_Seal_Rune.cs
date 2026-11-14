@@ -40,7 +40,27 @@ namespace Game
 
         public void SetContent(SealConfig config, int currentLevel)
         {
+            SkillConfig skillConfig = SkillConfigCategory.Instance.Get(config.SkillId);
+            string skn = skillConfig.Name + "";
 
+            if (config.RuneType == 1)  //rune
+            {
+                SkillRuneConfig runeConfig = SkillRuneConfigCategory.Instance.Get(config.RuneId);
+
+                this.Txt_Name.text = string.Format("技能词条 <color=#{0}>{1}</color>（每{2}级+1）", "76B0FF", skn + runeConfig.Name, config.RuneRequireLevel);
+            }
+            else if (config.RuneType == 2)  //suit
+            {
+                SkillSuitConfig suitConfig = SkillSuitConfigCategory.Instance.Get(config.RuneId);
+
+                this.Txt_Name.text = string.Format("技能套装 <color=#{0}>{1}</color>（每{2}级+1）", "FF0000", skn + suitConfig.Name, config.RuneRequireLevel);
+            }
+            else if (config.RuneType == 3)
+            {  //talent
+                SkillTalentConfig talentConfig = SkillTalentConfigCategory.Instance.Get(config.RuneId);
+
+                this.Txt_Name.text = string.Format("技能天赋 <color=#{0}>{1}</color>（每{2}级+1）", "FFD700", skn + talentConfig.Name, config.RuneRequireLevel);
+            }
         }
     }
 }

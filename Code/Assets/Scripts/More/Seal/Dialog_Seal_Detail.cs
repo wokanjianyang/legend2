@@ -52,6 +52,8 @@ public class Dialog_Seal_Detail : MonoBehaviour
         int level = user.GetSealLevel(this.Sid);
         level = Math.Min(level, config.MaxLevel);
 
+        this.Txt_Name.text = config.Name;
+        this.Txt_Level.text = string.Format("µÈ¼¶£ºLv.{0}£¨Max{1}£©", level, config.MaxLevel);
 
         for (int i = 0; i < AtrList.Count; i++)
         {
@@ -73,7 +75,15 @@ public class Dialog_Seal_Detail : MonoBehaviour
 
         AtrLoopList[0].SetContent(config.LpAtrId, config.LpAtrVue, config.LpAtrVueRequire, level);
 
-        SealRuneList[0].SetContent(config, level);
+        if (config.RuneId > 0)
+        {
+            SealRuneList[0].gameObject.SetActive(true);
+            SealRuneList[0].SetContent(config, level);
+        }
+        else
+        {
+            SealRuneList[0].gameObject.SetActive(false);
+        }
 
     }
 

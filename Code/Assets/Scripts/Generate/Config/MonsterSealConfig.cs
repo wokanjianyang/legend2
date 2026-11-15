@@ -153,12 +153,12 @@ namespace Game
 		/// <summary>Speed</summary>
 		[ProtoMember(26)]
 		public int Speed { get; set; }
-		/// <summary>Exp</summary>
-		[ProtoMember(27)]
-		public double Exp { get; set; }
 		/// <summary>Gold</summary>
+		[ProtoMember(27)]
+		public long Gold { get; set; }
+		/// <summary>GoldRise</summary>
 		[ProtoMember(28)]
-		public double Gold { get; set; }
+		public long GoldRise { get; set; }
 
 	}
 }

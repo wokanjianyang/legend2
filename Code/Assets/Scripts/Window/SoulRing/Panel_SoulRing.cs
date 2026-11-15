@@ -115,7 +115,7 @@ public class Panel_SoulRing : MonoBehaviour
                 long atrVue = config.SpeVueList[i];
                 int rv = config.SpeRequireList[i];
 
-                SpeAtrList[i].SetSpContent(attrId, atrVue, rv, currentLevel);
+                SpeAtrList[i].SetSpContent(attrId, atrVue, rv, currentLevel + exLevel);
                 SpeAtrList[i].gameObject.SetActive(true);
             }
             else

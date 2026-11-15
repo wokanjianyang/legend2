@@ -149,8 +149,10 @@ public class Monster_Seal : APlayer
         double expRise = (user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.ExpIncrea) + 100) / 100.0;
         double goldRise = (user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.GoldIncrea) + 100) / 100.0;
 
-        long exp = (long)((Config.Exp) * this.Quality * expRise);
-        long gold = (long)((Config.Gold) * this.Quality * goldRise);
+        double bg = Config.Gold + (this.Progress - Config.StartLevel) * Config.GoldRise;
+
+        long exp = (long)(bg * this.Quality * expRise);
+        long gold = (long)(bg * this.Quality * goldRise);
 
         bool showMessage = 1 >= AppHelper.SetData.InfoColor;
         if (showMessage)

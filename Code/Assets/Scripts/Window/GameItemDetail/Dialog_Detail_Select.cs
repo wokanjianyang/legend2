@@ -1,4 +1,5 @@
 using Sirenix.OdinInspector;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +13,10 @@ namespace Game
         public Button Btn_Close;
         public Button Btn_OK;
         public Button Btn_Query;
+
         public Button Btn_OK_All;
+        public Transform tf_Number;
+        public InputField if_Number;
 
         public RectTransform Container;
         public ToggleGroup toggleGroup;
@@ -45,6 +49,7 @@ namespace Game
             this.Btn_OK.gameObject.SetActive(false);
             this.Btn_Query.gameObject.SetActive(false);
             this.Btn_OK_All.gameObject.SetActive(false);
+            this.tf_Number.gameObject.SetActive(false);
 
             //clear
             foreach (var si in ItemList)
@@ -52,6 +57,8 @@ namespace Game
                 GameObject.Destroy(si.gameObject);
             }
             ItemList.Clear();
+
+            this.if_Number.text = "1";
 
             GiftPackConfig config = GiftPackConfigCategory.Instance.Get(this.ConfigId);
             var pref = Resources.Load<GameObject>("Prefab/GameItem/Gift_Item");
@@ -81,10 +88,12 @@ namespace Game
                 this.Btn_Query.gameObject.SetActive(true);
                 if (config.OpenType == 1)
                 {
+                    this.tf_Number.gameObject.SetActive(true);
                     this.Btn_OK_All.gameObject.SetActive(true);
                 }
                 else
                 {
+                    this.tf_Number.gameObject.SetActive(false);
                     this.Btn_OK_All.gameObject.SetActive(false);
                 }
             }
@@ -137,12 +146,17 @@ namespace Game
 
             this.gameObject.SetActive(false);
 
+            long.TryParse(if_Number.text, out long num);
+
+            num = Math.Max(num, 1); //最少一个
+            num = Math.Min(num, FromItem.MagicNubmer.Data);
+
             //选择第N个装备
             GameProcessor.Inst.EventCenter.Raise(new SelectGiftEvent()
             {
                 BoxItem = FromItem,
                 Item = SelectItem.Item,
-                Nubmer = 1
+                Nubmer = num
             });
         }
 

@@ -62,6 +62,12 @@ namespace Game
 
                 AppHelper.BossLogs.Add(log);
             }
+
+            //只保留24个
+            while (AppHelper.BossLogs.Count > 24)
+            {
+                AppHelper.BossLogs.RemoveAt(0);
+            }
         }
 
         public override void DoMapLogic(int roundNum, double currentRoundTime)

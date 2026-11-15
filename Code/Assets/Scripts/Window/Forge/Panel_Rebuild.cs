@@ -40,7 +40,7 @@ public class Panel_Rebuild : MonoBehaviour
     private List<Item_Rebuild> RebuildItemList2;
     private int SelectAtrIndex2 = 0;
 
-    private int FeeId = ItemHelper.Specail_Equip_Layer[0];
+
 
     // Start is called before the first frame update
     void Awake()
@@ -318,10 +318,12 @@ public class Panel_Rebuild : MonoBehaviour
 
                 int fee = equip.GetRebuildFee();
 
-                long mc = user.GetMaterialCount(FeeId);
+                long mc = user.GetMaterialCount(GetFeeId(equip));
+
+                ItemConfig itemConfig = ItemConfigCategory.Instance.Get(GetFeeId(equip));
 
                 string color = mc >= fee ? "#11FF11" : "#FF1111";
-                Txt_Fee.text = string.Format("红装精华：<color={0}>{1}/{2}</color>", color, mc, fee);
+                Txt_Fee.text = string.Format("{3}：<color={0}>{1}/{2}</color>", color, mc, fee, itemConfig.Name);
 
                 if (mc < fee)
                 {
@@ -335,6 +337,11 @@ public class Panel_Rebuild : MonoBehaviour
         }
     }
 
+    private int GetFeeId(Equip equip)
+    {
+        int type = Math.Max(0, equip.Config.Cycle - 2);
+        return ItemHelper.Specail_Equip_Layer[type];
+    }
 
     private void OnClick_OK()
     {
@@ -375,6 +382,8 @@ public class Panel_Rebuild : MonoBehaviour
         User user = User_Data_Manager.Data;
 
         int fee = equip.GetRebuildFee();
+
+        int FeeId = GetFeeId(equip);
         long mc = user.GetMaterialCount(FeeId);
 
         if (mc < fee)

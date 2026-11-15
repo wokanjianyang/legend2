@@ -57,7 +57,16 @@ public class Item_Fashion : MonoBehaviour
 
         for (int i = 0; i < AttrList.Count; i++)
         {
-            AttrList[i].SetContent(this.Config.AttrIdList[i], this.Config.AttrValueList[i]);
+            Item_Attr item = AttrList[i];
+            if (i < Config.AttrIdList.Length)
+            {
+                item.gameObject.SetActive(true);
+                item.SetContent(this.Config.AttrIdList[i], this.Config.AttrValueList[i]);
+            }
+            else
+            {
+                item.gameObject.SetActive(false);
+            }
         }
 
         Txt_Attr_Active.text = "³öÕ½ÊôÐÔ£º" + StringHelper.FormatAttrText(this.Config.UpAttrId, this.Config.UpAttrValue);

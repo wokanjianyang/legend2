@@ -142,8 +142,8 @@ public class Monster_Seal : APlayer
         User user = User_Data_Manager.Data;
 
         //增加宠物经验，神器经验
-        double kc = (this.Progress * this.Quality) / ConfigHelper.PetKillPercent;
-        user.KillMonsterEnvent(kc, this.Quality, 1);
+        double kc = (this.Progress * this.Quality * 10) / ConfigHelper.PetKillPercent;
+        user.KillMonsterEnvent(kc, this.Quality, this.Progress);
         user.SaveTaskProgress(this.Progress * this.Quality);
 
         double expRise = (user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.ExpIncrea) + 100) / 100.0;

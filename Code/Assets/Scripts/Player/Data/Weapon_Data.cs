@@ -32,7 +32,8 @@ namespace Game
 
         public bool isMaxLevel()
         {
-            if (this.Level.Data >= 50)
+            int limit = (int)User_Data_Manager.Data.AttributeBonus.CalPanelAtr(AttributeEnum.WeaponLimit);
+            if (this.Level.Data >= (50 + limit))
             {
                 return true;
             }
@@ -59,7 +60,7 @@ namespace Game
             }
         }
 
-        private int[] fs = { 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+        private int[] fs = { 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
         public long GetFee()
         {
             WeaponConfig config = WeaponConfigCategory.Instance.Get(Id);
@@ -71,6 +72,7 @@ namespace Game
         public int GetFeeId()
         {
             int layer = (int)(this.Level.Data / 10);
+            layer = Math.Min(layer, 4);
             return 5015 + layer;
         }
 

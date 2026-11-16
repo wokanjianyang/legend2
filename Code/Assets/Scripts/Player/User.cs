@@ -1307,7 +1307,7 @@ namespace Game
                     Weapon_Data wd = sp.Value;
                     wd.AddExp(count);
 
-                    if (AppHelper.WeaponAuto && wd.isExpFull())
+                    if (AppHelper.WeaponAuto && wd.isExpFull() && !wd.isMaxLevel())
                     {
                         //自动进阶
                         int feeId = wd.GetFeeId();

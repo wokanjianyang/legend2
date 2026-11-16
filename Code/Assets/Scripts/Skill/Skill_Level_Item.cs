@@ -32,12 +32,19 @@ namespace Game
 
         public void SetContent(SkillConfig config, int index, int currentLevel)
         {
-            this.Txt_Require.text = config.RiseRequireLevel[index] + "级解锁";
+            if (currentLevel < config.RiseRequireLevel[index])
+            {
+                this.Txt_Require.text = config.RiseRequireLevel[index] + "级解锁";
+            }
+            else
+            {
+                this.Txt_Require.text = "已解锁";
+            }
 
             int riseId = config.RiseId[index];
 
             string unit = ps.Contains(riseId) ? "%" : "";
-            this.Txt_Atr.text = names[riseId-1] + "+" + config.RiseVue[index] + unit;
+            this.Txt_Atr.text = names[riseId - 1] + "+" + config.RiseVue[index] + unit;
         }
 
 

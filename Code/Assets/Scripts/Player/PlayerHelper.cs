@@ -78,6 +78,7 @@ namespace Game
             {nameof(AttributeEnum.WingLimit), "翅膀上限" },
             {nameof(AttributeEnum.SkillLimit), "技能上限" },
             {nameof(AttributeEnum.WeaponLimit), "神兵上限" },
+            {nameof(AttributeEnum.EqupSpeLimit), "四格上限" },
 
             {nameof(AttributeEnum.SkillLevelRise), "全技能等级" },
             {nameof(AttributeEnum.SkillLevelRiseP1), "基础心法" },

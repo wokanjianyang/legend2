@@ -27,9 +27,9 @@ namespace Game
 
         public long GetLevelUpExp()
         {
-            long rate = MagicLevel.Data;
+            long rate = (MagicLevel.Data - 1) / 10 + 1;
 
-            return rate * SkillConfig.Exp;
+            return rate * MagicLevel.Data * SkillConfig.Exp;
         }
 
         public SkillData(int skillId, int position)
@@ -44,7 +44,7 @@ namespace Game
             User user = User_Data_Manager.Data;
 
             this.MagicExp.Data += exp;
-            while (this.MagicExp.Data >= GetLevelUpExp() && this.MagicLevel.Data < user.GetSkillLimit(SkillConfig))
+            while (this.MagicExp.Data >= GetLevelUpExp() && !this.IsFull())
             {
                 var upExp = GetLevelUpExp();
                 this.MagicLevel.Data++;
@@ -54,7 +54,10 @@ namespace Game
 
         public bool IsFull()
         {
-            if (this.MagicLevel.Data < 10)
+            User user = User_Data_Manager.Data;
+            int limit = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SkillLimit) + 10;
+
+            if (this.MagicLevel.Data < limit)
             {
                 return false;
             }

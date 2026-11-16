@@ -2030,6 +2030,12 @@ namespace Game
             return Cycle.Data * ConfigHelper.Cycle_Level + ConfigHelper.Max_Level;
         }
 
+        public int GetEquipSpecialLimit()
+        {
+            int maxLevel = (int)(5 + this.MagicLevel.Data / 5) + (int)AttributeBonus.CalPanelAtr(AttributeEnum.EquipSpeLimit);
+            return maxLevel;
+        }
+
         public int GetBagIdleCount(int index)
         {
             return ConfigHelper.BagCount[index] - this.Bags.Where(m => m.GetBagType() == index).Count();

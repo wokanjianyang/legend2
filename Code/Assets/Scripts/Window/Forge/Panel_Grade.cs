@@ -103,7 +103,7 @@ public class Panel_Grade : MonoBehaviour
 
             EquipGradeConfig config = EquipGradeConfigCategory.Instance.GetConfig(SelectPosition, nextLayer);
 
-            int maxLevel = (int)(5 + user.MagicLevel.Data / 5);
+            int maxLevel = user.GetEquipSpecialLimit();
 
             if (config == null || nextLayer >= maxLevel)
             {
@@ -152,7 +152,7 @@ public class Panel_Grade : MonoBehaviour
 
         if (SelectPosition >= 1001 && SelectPosition <= 1004)//四格
         {
-            int maxLevel = (int)(5 + user.MagicLevel.Data / 5);
+            int maxLevel = user.GetEquipSpecialLimit();
 
             if (nextLayer > maxLevel)
             {

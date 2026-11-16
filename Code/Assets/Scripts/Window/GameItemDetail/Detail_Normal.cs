@@ -128,7 +128,7 @@ namespace Game
                 {
                     case ItemType.SkillBox://技能书
                         {
-                            var sd = user.SkillList.Where(b => b.SkillId == configId).FirstOrDefault();
+                            SkillData sd = user.SkillList.Where(b => b.SkillId == configId).FirstOrDefault();
 
                             if (sd == null)
                             {  //未学些
@@ -139,7 +139,7 @@ namespace Game
                                 this.Btn_Recovery.gameObject.SetActive(false);
                                 this.Btn_Recovery_All.gameObject.SetActive(false);
                             }
-                            else if (sd.MagicLevel.Data < sd.SkillConfig.MaxLevel) //未满级
+                            else if (!sd.IsFull()) //未满级
                             {
                                 this.Btn_Use.gameObject.SetActive(true);
                                 this.Btn_Use_Batch.gameObject.SetActive(true);

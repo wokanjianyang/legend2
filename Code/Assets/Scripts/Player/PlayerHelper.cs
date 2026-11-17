@@ -81,6 +81,7 @@ namespace Game
             {nameof(AttributeEnum.EquipSpeLimit), "四格上限" },
 
             {nameof(AttributeEnum.SkillLevelRise), "全技能等级" },
+            {nameof(AttributeEnum.SkillLevelRiseP0), "战士全技能" },
             {nameof(AttributeEnum.SkillLevelRiseP1), "基础心法" },
             {nameof(AttributeEnum.SkillLevelRiseP2), "流光剑诀" },
             {nameof(AttributeEnum.SkillLevelRiseP3), "月华剑阵" },
@@ -89,6 +90,7 @@ namespace Game
             {nameof(AttributeEnum.SkillLevelRiseP6), "无求易决" },
             {nameof(AttributeEnum.SkillLevelRiseP7), "火麟剑诀" },
 
+            {nameof(AttributeEnum.SkillLevelRiseM0), "法师全技能" },
             {nameof(AttributeEnum.SkillLevelRiseM1), "冥想心法" },
             {nameof(AttributeEnum.SkillLevelRiseM2), "紫电神雷" },
             {nameof(AttributeEnum.SkillLevelRiseM3), "火狱阵法" },
@@ -97,6 +99,7 @@ namespace Game
             {nameof(AttributeEnum.SkillLevelRiseM6), "万法归宗" },
             {nameof(AttributeEnum.SkillLevelRiseM7), "极寒冰暴" },
 
+            {nameof(AttributeEnum.SkillLevelRiseS0), "道士全技能" },
             {nameof(AttributeEnum.SkillLevelRiseS1), "清心咒" },
             {nameof(AttributeEnum.SkillLevelRiseS2), "破魔符咒" },
             {nameof(AttributeEnum.SkillLevelRiseS3), "毒咒术" },
@@ -126,6 +129,11 @@ namespace Game
             {nameof(AttributeEnum.WingIncrea), "翅膀基础属性" },
             {nameof(AttributeEnum.WingLevel), "翅膀额外等级" },
 
+            {nameof(AttributeEnum.PetTrait1), "一号位宠物特性" },
+            {nameof(AttributeEnum.PetTrait2), "二号位宠物特性" },
+            {nameof(AttributeEnum.PetTrait3), "三号位宠物特性" },
+            {nameof(AttributeEnum.PetTrait4), "四号位宠物特性" },
+            {nameof(AttributeEnum.PetTrait5), "五号位宠物特性" },
 
             {nameof(AttributeEnum.RateHp), "生命增幅" },
             {nameof(AttributeEnum.RateDef), "防御增幅" },

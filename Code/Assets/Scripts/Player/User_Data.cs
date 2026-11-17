@@ -48,6 +48,8 @@ namespace Game
 
             int riseLevel = (int)(user.AttributeBonus.CalPanelTotalAttr(AttributeEnum.SkillLevelRise));
 
+            AttributeEnum[] roleIds = new AttributeEnum[] { AttributeEnum.SkillLevelRiseP0, AttributeEnum.SkillLevelRiseM0, AttributeEnum.SkillLevelRiseS0 };
+
             for (int i = 0; i < 3; i++)
             {
                 int sid = experts[i];
@@ -55,13 +57,14 @@ namespace Game
                 int atrId = sid + 20000;
                 int atrLevel = (int)(user.AttributeBonus.CalPanelTotalAttr((AttributeEnum)atrId));
 
+                int roleLevel = (int)(user.AttributeBonus.CalPanelTotalAttr(roleIds[i]));
 
                 dictExpert[i] = 0;
 
                 SkillData skill = skills.Where(m => m.SkillId == sid).FirstOrDefault();
                 if (skill != null)
                 {
-                    SkillPanel skillPanel = new SkillPanel(skill, user.GetRuneList(skill.SkillId), user.GetSuitList(skill.SkillId), user.GetTalentList(skill.SkillId), 0, riseLevel + atrLevel, cd, true);
+                    SkillPanel skillPanel = new SkillPanel(skill, user.GetRuneList(skill.SkillId), user.GetSuitList(skill.SkillId), user.GetTalentList(skill.SkillId), 0, riseLevel + atrLevel + roleLevel, cd, true);
                     list.Add(skillPanel);
 
                     dictExpert[i] = (int)skillPanel.Percent;
@@ -74,10 +77,13 @@ namespace Game
                 int atrId = skill.SkillId + 20000;
                 int atrLevel = (int)(user.AttributeBonus.CalPanelTotalAttr((AttributeEnum)atrId));
 
+                int r = skill.SkillConfig.Role - 1;
+                int roleLevel = (int)(user.AttributeBonus.CalPanelTotalAttr(roleIds[r]));
+
                 if (skill.SkillConfig.Type != (int)SkillType.Expert)
                 {
                     int risePercent = dictExpert[skill.SkillConfig.Role - 1];
-                    SkillPanel skillPanel = new SkillPanel(skill, user.GetRuneList(skill.SkillId), user.GetSuitList(skill.SkillId), user.GetTalentList(skill.SkillId), risePercent, riseLevel + atrLevel, cd, true);
+                    SkillPanel skillPanel = new SkillPanel(skill, user.GetRuneList(skill.SkillId), user.GetSuitList(skill.SkillId), user.GetTalentList(skill.SkillId), risePercent, riseLevel + atrLevel + roleLevel, cd, true);
 
                     list.Add(skillPanel);
                 }

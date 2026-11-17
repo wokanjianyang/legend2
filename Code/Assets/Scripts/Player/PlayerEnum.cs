@@ -163,8 +163,16 @@ namespace Game
         WingIncrea = 20007, //翅膀基础属性百分比
         WingLevel = 20008, //翅膀额外等级
 
+        PetTrait1 = 24001, //1号位宠物特性1级
+        PetTrait2 = 24002, //2号位宠物特性1级
+        PetTrait3 = 24003, //3号位宠物特性1级
+        PetTrait4 = 24004, //4号位宠物特性1级
+        PetTrait5 = 24005, //5号位宠物特性1级
+
         //-----------技能加成
         SkillLevelRise = 21000, //全技能等级
+
+        SkillLevelRiseP0 = 21099, //战士全技能+1
         SkillLevelRiseP1 = 21001, //战士1技能+1
         SkillLevelRiseP2 = 21002, //战士2技能+1
         SkillLevelRiseP3 = 21003, //战士3技能+1
@@ -172,6 +180,8 @@ namespace Game
         SkillLevelRiseP5 = 21005, //战士5技能+1
         SkillLevelRiseP6 = 21006, //战士6技能+1
         SkillLevelRiseP7 = 21007, //战士7技能+1
+
+        SkillLevelRiseM0 = 22099, //法师全技能+1
         SkillLevelRiseM1 = 22001, //法师1技能+1
         SkillLevelRiseM2 = 22002, //法师2技能+1
         SkillLevelRiseM3 = 22003, //法师3技能+1
@@ -179,6 +189,8 @@ namespace Game
         SkillLevelRiseM5 = 22005, //法师5技能+1
         SkillLevelRiseM6 = 22006, //法师6技能+1
         SkillLevelRiseM7 = 22007, //法师7技能+1
+
+        SkillLevelRiseS0 = 23099, //道士全技能+1
         SkillLevelRiseS1 = 23001, //道士1技能+1
         SkillLevelRiseS2 = 23002, //道士2技能+1
         SkillLevelRiseS3 = 23003, //道士3技能+1

@@ -41,7 +41,13 @@ public class Main_Map_Dialog : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        this.ChangeLevel(1);
+        User user = User_Data_Manager.Data;
+
+        int defaultLayer = (user.MapId - 2) / 72 + 1;
+
+        tgLevelList[defaultLayer - 1].isOn = true;
+
+        this.ChangeLevel(defaultLayer);
     }
 
     void OnEnable()
@@ -97,7 +103,8 @@ public class Main_Map_Dialog : MonoBehaviour
         {
             tgLevelList[2].gameObject.SetActive(false);
         }
-        else {
+        else
+        {
             tgLevelList[2].gameObject.SetActive(true);
         }
 

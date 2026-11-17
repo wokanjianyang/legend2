@@ -40,7 +40,10 @@ namespace Game
             this.Camp = PlayerType.Enemy;
             this.Name = ModelConfig.Name + qualityConfig.MonsterTitle;
             this.Level = Progress / 5 + 1;
-            this.FashionId = (Progress - 1) / 10 + 1;
+
+            int fashionId = (Progress - 1) / 10;
+            fashionId = fashionId % 72 + 1;
+            this.FashionId = fashionId;
 
             this.SetAttr();  //设置属性值
             this.SetSkill(); //设置技能

@@ -79,6 +79,7 @@ namespace Game
             {nameof(AttributeEnum.SkillLimit), "技能上限" },
             {nameof(AttributeEnum.WeaponLimit), "神兵上限" },
             {nameof(AttributeEnum.EquipSpeLimit), "四格上限" },
+            {nameof(AttributeEnum.ReformLimit), "改造上限" },
 
             {nameof(AttributeEnum.SkillLevelRise), "全技能等级" },
             {nameof(AttributeEnum.SkillLevelRiseP0), "战士全技能" },

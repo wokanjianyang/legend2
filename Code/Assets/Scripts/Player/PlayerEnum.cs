@@ -82,6 +82,7 @@ namespace Game
         SkillLimit = 120, //技能上限
         WeaponLimit = 121, //神兵上限
         EquipSpeLimit = 122, //神兵上限
+        ReformLimit = 123, //改造上限
         //------------------加成------------------------------
         IncreaHp = 1001, //生命加成
         IncreaDef = 1002,//防御加成

@@ -2261,6 +2261,11 @@ namespace Game
             return (int)WingDict[part].Data;
         }
 
+        public int GetReformMaxLevel()
+        {
+            return 5 + (int)this.AttributeBonus.CalPanelAtr(AttributeEnum.ReformLimit);
+        }
+
         public int GetWingFullLevel(int part)
         {
             int extend = (int)this.AttributeBonus.CalPanelAtr(AttributeEnum.WingLevel);

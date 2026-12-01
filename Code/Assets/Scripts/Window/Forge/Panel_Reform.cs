@@ -124,6 +124,9 @@ public class Panel_Reform : MonoBehaviour
         }
         else
         {
+            User user = User_Data_Manager.Data;
+            int maxLevel = user.GetReformMaxLevel();
+
             Equip equip = this.CurrentItem as Equip;
 
             if (equip.Config.Cycle >= 10)
@@ -136,7 +139,7 @@ public class Panel_Reform : MonoBehaviour
                 Txt_Info.text = "只能改造橙色以上装备";
                 return;
             }
-            else if (equip.GetReformLevel() >= 5)
+            else if (equip.GetReformLevel() >= maxLevel)
             {
                 Txt_Info.text = "此装备改造已经满级了";
                 return;

@@ -27,7 +27,7 @@ public class Monster_Myth : APlayer
         this.Level = config.Id * 10 + config.Quality;
 
         int fid = this.config.Id;
-        fid = (Quality == 5 ? fid % 24 : fid % 72) + 1;
+        fid = (Quality == 4 ? fid % 24 : fid % 72) + 1;
 
         this.FashionId = fid;
 

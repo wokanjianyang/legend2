@@ -374,9 +374,12 @@ namespace Game
             }
             else
             {
+                User user = User_Data_Manager.Data;
+                int maxLevel = user.GetReformMaxLevel();
+
                 int r = (int)Math.Sqrt(8 * ReformExp + 1);
                 r = (r - 1) / 2;
-                return Math.Min(5, r);
+                return Math.Min(maxLevel, r);
             }
         }
 

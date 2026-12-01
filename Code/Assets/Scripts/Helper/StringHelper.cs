@@ -303,7 +303,6 @@ namespace Game
             { '6', '六' },{ '7', '七' },{ '8', '八' },{ '9', '九' },{ '0', '零' },
         };
 
-
         public static string GetChinaNumber(long number)
         {
             if (number <= 10)
@@ -317,7 +316,14 @@ namespace Game
 
                 for (int i = 0; i < name.Length; i++)
                 {
-                    temp += NumberDict[name[i]];
+                    if (name[i] == 0 && name.Length == 2)
+                    {
+                        temp += "十";
+                    }
+                    else
+                    {
+                        temp += NumberDict[name[i]];
+                    }
                 }
                 return temp;
             }

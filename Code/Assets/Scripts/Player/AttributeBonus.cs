@@ -545,15 +545,24 @@ namespace Game
                     power *= (1 + dm / 100.0);
                 }
             }
+
+            double mr = CalPanelTotalAttr(AttributeEnum.MulDamageIncrea);
+            power *= (1 + mr);
+
+            double power1 = 0;
+
             double def = CalPanelTotalAttr(AttributeEnum.Def);
 
-            power += def / 2;
+            power1 += def / 2;
 
             double hp = CalPanelTotalAttr(AttributeEnum.HP);
 
-            power += hp / 100;
+            power1 += hp / 100;
 
-            return power;
+            double md = CalPanelTotalAttr(AttributeEnum.MulDamageResist);
+            power1 *= (1 + md);
+
+            return power + power1;
         }
 
         public string GetPowerText()

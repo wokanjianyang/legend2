@@ -92,7 +92,7 @@ namespace Game
 		public int[] AtrList { get; set; }
 		/// <summary>AtrVueList</summary>
 		[ProtoMember(6)]
-		public long[] AtrVueList { get; set; }
+		public double[] AtrVueList { get; set; }
 		/// <summary>RequireLevel</summary>
 		[ProtoMember(7)]
 		public int[] RequireLevel { get; set; }

@@ -26,7 +26,7 @@ namespace Game
 
             if (level <= config.Max)
             {
-                return MathHelper.GetSeqByType(config.ConRiseType, level, config.Condition);
+                return (long)MathHelper.GetSeqByType(config.ConRiseType, level, config.Condition);
             }
 
             //else if (config.ConRiseType == 1)
@@ -82,7 +82,7 @@ namespace Game
             }
 
             int riseLevel = level;
-            return MathHelper.GetSeqByType(this.AtrRiseTypeList[i], riseLevel, AtrVueList[i]);
+            return (long)MathHelper.GetSeqByType(this.AtrRiseTypeList[i], riseLevel, AtrVueList[i]);
         }
     }
 

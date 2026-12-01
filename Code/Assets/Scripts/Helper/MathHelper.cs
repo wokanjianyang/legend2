@@ -20,7 +20,7 @@ namespace Game
             return level * (level + 1) / 2;
         }
 
-        public static long GetSeqByType(int type, long level, long bc)
+        public static double GetSeqByType(int type, long level, double bc)
         {
             if (type == 0)  //0，不增加
             {
@@ -46,7 +46,7 @@ namespace Game
             return 0;
         }
 
-        public static long GetRiseByType(int type, long level, long bc)
+        public static double GetRiseByType(int type, long level, double bc)
         {
             if (type == 0)  //0，不增加
             {

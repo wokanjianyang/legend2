@@ -43,7 +43,7 @@ namespace Game
     {
         public long GetFee(int index, int level)
         {
-            long fee = MathHelper.GetSeqByType(RiseTypeList[index], level, McList[index]);
+            long fee = (long)MathHelper.GetSeqByType(RiseTypeList[index], level, McList[index]);
 
             return fee;
         }

@@ -103,7 +103,7 @@ namespace Game
             string name = equip.GetName();
             if (equip.Layer > 0)
             {
-                name += "(" + ConfigHelper.LayerChinaList[equip.Layer] + "阶)";
+                name += "(" + StringHelper.GetChinaNumber(equip.Layer) + "阶)";
             }
 
             this.Txt_Name.text = string.Format("<color=#{0}>{1}</color>", titleColor, name);

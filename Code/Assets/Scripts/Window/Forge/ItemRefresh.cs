@@ -37,7 +37,7 @@ namespace Game
             this.item = equip;
 
             Txt_Name.text = equip.Config.Name;
-            Txt_Level.text = ConfigHelper.LayerChinaList[equip.Layer] + "½×";
+            Txt_Level.text = StringHelper.GetChinaNumber(equip.Layer) + "½×";
 
             this.toggle.group = group;
         }

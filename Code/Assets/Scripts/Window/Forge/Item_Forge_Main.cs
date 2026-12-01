@@ -74,7 +74,7 @@ namespace Game
                     Equip equip = GameItem as Equip;
                     if (equip.GetQuality() > 5 && equip.Part <= 10)
                     {
-                        this.Txt_Layer.text = ConfigHelper.LayerChinaList[equip.Layer] + "阶";
+                        this.Txt_Layer.text = StringHelper.GetChinaNumber(equip.Layer) + "阶";
                         this.Txt_Layer.gameObject.SetActive(true);
                     }
                 }
@@ -83,7 +83,7 @@ namespace Game
                     Shengxiao shengxiao = GameItem as Shengxiao;
                     if (shengxiao.LayerData.Data > 0)
                     {
-                        this.Txt_Layer.text = ConfigHelper.LayerChinaList[(shengxiao.LayerData.Data)] + "阶"; ;
+                        this.Txt_Layer.text = StringHelper.GetChinaNumber(shengxiao.LayerData.Data) + "阶"; ;
                         this.Txt_Layer.gameObject.SetActive(true);
                     }
                     if (shengxiao.LevelData.Data > 0)

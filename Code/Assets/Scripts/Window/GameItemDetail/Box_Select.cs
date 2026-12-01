@@ -70,7 +70,7 @@ namespace Game
 
                     if (equip.Layer > 0)
                     {
-                        this.Txt_Layer.text = ConfigHelper.LayerChinaList[equip.Layer] + "阶";
+                        this.Txt_Layer.text = StringHelper.GetChinaNumber(equip.Layer) + "阶";
                         this.Txt_Layer.gameObject.SetActive(true);
                     }
                 }
@@ -80,7 +80,7 @@ namespace Game
 
                     if (equip.Layer > 0)
                     {
-                        this.Txt_Layer.text = ConfigHelper.LayerChinaList[equip.Layer] + "阶";
+                        this.Txt_Layer.text = StringHelper.GetChinaNumber(equip.Layer) + "阶";
                         this.Txt_Layer.gameObject.SetActive(true);
                     }
                 }

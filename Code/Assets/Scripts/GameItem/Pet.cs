@@ -46,7 +46,7 @@ namespace Game
             this.Name = Config.Name;
         }
 
-        public Dictionary<int, double> GetTotalAttr(long kc)
+        public Dictionary<int, double> GetTotalAttr(long kc, int riseLevel)
         {
             Dictionary<int, double> attrs = new Dictionary<int, double>();
 
@@ -91,7 +91,7 @@ namespace Game
                         attrs[attrId] = 0;
                     }
 
-                    long atrVue = trait.GetVue(i, this.TraitList[t].Level, this.TraitList[t].Type);
+                    long atrVue = trait.GetVue(i, this.TraitList[t].Level + riseLevel, this.TraitList[t].Type);
                     attrs[attrId] += atrVue;
                 }
             }

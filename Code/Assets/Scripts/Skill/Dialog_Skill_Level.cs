@@ -54,7 +54,9 @@ public class Dialog_Skill_Level : MonoBehaviour
         long mc = user.GetMaterialCount(ItemHelper.Shuye1);
         this.Txt_Fee.text = string.Format("当前书页：{0}（每本经验+5）", mc);
 
-        if (mc <= 0 || sd.MagicLevel.Data >= sp.Config.MaxLevel)
+        int MaxLevel = user.GetSkillLimit(sp.Config);
+
+        if (mc <= 0 || sd.MagicLevel.Data >= MaxLevel)
         {
             this.Btn_Batch.gameObject.SetActive(false);
         }
@@ -77,8 +79,9 @@ public class Dialog_Skill_Level : MonoBehaviour
         User user = User_Data_Manager.Data;
         SkillData sd = user.SkillList.Where(m => m.SkillId == curentSp.SkillId).FirstOrDefault();
 
+        int MaxLevel = user.GetSkillLimit(curentSp.Config);
 
-        if (sd.MagicLevel.Data >= curentSp.Config.MaxLevel)
+        if (sd.MagicLevel.Data >= MaxLevel)
         {
             GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "技能已经满级了", ToastType = ToastTypeEnum.Failure });
             return;

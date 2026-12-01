@@ -89,7 +89,7 @@ namespace Game
                     //}
                     if (item.Layer > 0)
                     {
-                        this.Txt_Layer.text = ConfigHelper.LayerChinaList[item.Layer] + "阶";
+                        this.Txt_Layer.text = StringHelper.GetChinaNumber(item.Layer) + "阶";
                         this.Txt_Layer.gameObject.SetActive(true);
                     }
 

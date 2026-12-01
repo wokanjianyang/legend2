@@ -52,11 +52,8 @@ namespace Game
         public static int[] BaseAttrIdList = { 1, 2, 3, 4, 5, 6, 7, 8, 85, 86, 111, 112, 113, 114, 116, 117, 118, 119, 120, 121, 122, 222, 20006, 20008 };
 
         public static string[] LayerNameList = { "黄", "玄", "地", "天", "荒", "洪", "宙", "宇", "极", "道", "虚", "始" };
-        public static string[] LayerChinaList = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十",
-            "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八","十九", "二十",
-         "二一", "二二", "二三", "二四", "二五", "二六", "二七", "二八","二九", "三十",};
 
-        public static string[] MapCycleNameLsit = { "", "困难", "噩梦" };
+        public static string[] MapCycleNameLsit = { "", "困难", "噩梦", "地狱" };
 
         public static string[] LayerAlbList = { "Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ", "Ⅺ", "Ⅻ", "XⅢ", "XV", };
 

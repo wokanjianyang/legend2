@@ -123,10 +123,13 @@ namespace Game
             Pet pet = this.boxItem.Item as Pet;
 
             long kc = 0;
+            int riseLevel = 0;
             if (Positioin > 0)
             {
                 Pet_Data data = user.PetData[Positioin - 1];
                 kc = (long)data.Kill.Data;
+
+                riseLevel = user.GetPetRiseLevel(Positioin);
             }
 
             this.Txt_Name.text = string.Format("<color=#{0}>{1}</color>", titleColor, pet.GetName());
@@ -141,7 +144,7 @@ namespace Game
                 if (i < pet.TraitList.Count)
                 {
                     TraitList[i].gameObject.SetActive(true);
-                    TraitList[i].SetContent(pet.TraitList[i].Id, pet.TraitList[i].Level, pet.TraitList[i].Type);
+                    TraitList[i].SetContent(pet.TraitList[i].Id, pet.TraitList[i].Level + riseLevel, pet.TraitList[i].Type);
                 }
                 else
                 {

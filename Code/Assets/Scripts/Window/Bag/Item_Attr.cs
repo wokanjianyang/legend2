@@ -37,7 +37,7 @@ namespace Game
             }
 
             Txt_Name.text = name + "£º";
-            Txt_Value.text = StringHelper.FormatAttrValueText(attrId, (long)attrValue);
+            Txt_Value.text = StringHelper.FormatAttrValueText(attrId, attrValue);
         }
     }
 }

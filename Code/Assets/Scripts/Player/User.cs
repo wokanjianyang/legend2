@@ -241,11 +241,7 @@ namespace Game
 
         public int GetSkillLimit(SkillConfig skillConfig)
         {
-            //double limit = (int)(skillConfig.MaxLevel + skillConfig.RiseMaxLevel * GetLimitLevel());
-            //limit = limit * (100 + GetArtifactValue(ArtifactType.SkillLimit)) / 100;
-            //return (int)limit;
-
-            return 10;
+            return skillConfig.MaxLevel + (int)AttributeBonus.CalPanelAtr(AttributeEnum.SkillLimit); ;
         }
 
         public long LastUploadTime { get; set; }
@@ -507,10 +503,12 @@ namespace Game
                 Dictionary<int, Pet> petdict = this.PetNewList[PetPanelIndex];
                 foreach (var sp in petdict)
                 {
+                    int riseLevel = GetPetRiseLevel(sp.Key);
+
                     Pet_Data data = PetData[sp.Key - 1];
                     Pet pet = sp.Value;
 
-                    Dictionary<int, double> attrList = pet.GetTotalAttr((long)data.Kill.Data);
+                    Dictionary<int, double> attrList = pet.GetTotalAttr((long)data.Kill.Data, riseLevel);
                     foreach (var al in attrList)
                     {
                         AttributeBonus.SetAttr((AttributeEnum)(al.Key), attrKey++, al.Value);
@@ -1518,6 +1516,13 @@ namespace Game
         public int GetPetSkillRate(int role)
         {
             return 0;
+        }
+
+        public int GetPetRiseLevel(int position)
+        {
+            int atrId = (int)AttributeEnum.PetTrait1 + position - 1;
+
+            return (int)AttributeBonus.CalPanelTotalAttr((AttributeEnum)atrId);
         }
 
         public void SetPetCount(int configId)

@@ -396,7 +396,8 @@ namespace Game
 
                 if (effectConfig.Des != "")
                 {
-                    Desc += "," + data.GetDesc();
+                    string lk = Desc == "" ? "" : ",";
+                    Desc += lk + data.GetDesc();
                 }
             }
 

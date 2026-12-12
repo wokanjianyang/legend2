@@ -23,7 +23,8 @@
 {"_t":"EffectConfig","_id":204,"Name":"对敌人持续伤害-按攻击者防御","StartType":"After","RunSeq":"Delay","RunCycle":"Interval","Type":5,"SrcType":1,"SrcAtrId":2,"TargetType":2,"TarAtrId":-1,"Des":"持续造成护甲{0}%的额外伤害，持续{1}秒，最高{2}层"},
 {"_t":"EffectConfig","_id":205,"Name":"对敌人持续伤害-按攻击者生命","StartType":"After","RunSeq":"Delay","RunCycle":"Interval","Type":5,"SrcType":1,"SrcAtrId":1,"TargetType":2,"TarAtrId":-1,"Des":"持续造成最大生命{0}%的额外伤害，持续{1}秒，最高{2}层"},
 {"_t":"EffectConfig","_id":206,"Name":"对敌人持续伤害-按攻击者伤害","StartType":"After","RunSeq":"Delay","RunCycle":"Interval","Type":5,"SrcType":1,"SrcAtrId":0,"TargetType":2,"TarAtrId":-1,"Des":"持续造成技能额外伤害{0}%的额外伤害，持续{1}秒，最高{2}层"},
+{"_t":"EffectConfig","_id":900,"Name":"免疫伤害","StartType":"Before","RunSeq":"Instantly","RunCycle":"Single","Type":1,"SrcType":1,"SrcAtrId":0,"TargetType":1,"TarAtrId":52,"Des":"免疫{1}秒伤害"},
 {"_t":"EffectConfig","_id":901,"Name":"麻痹","StartType":"","RunSeq":"","RunCycle":"","Type":3,"SrcType":0,"SrcAtrId":0,"TargetType":0,"TarAtrId":0,"Des":""},
-{"_t":"EffectConfig","_id":902,"Name":"免控","StartType":"","RunSeq":"","RunCycle":"","Type":4,"SrcType":0,"SrcAtrId":0,"TargetType":0,"TarAtrId":0,"Des":""},
+{"_t":"EffectConfig","_id":902,"Name":"免控","StartType":"","RunSeq":"","RunCycle":"","Type":4,"SrcType":0,"SrcAtrId":0,"TargetType":0,"TarAtrId":0,"Des":"免疫{1}秒控制"},
 {"_t":"EffectConfig","_id":1001,"Name":"宠物继承人物的神符技能","StartType":"","RunSeq":"","RunCycle":"","Type":1001,"SrcType":0,"SrcAtrId":0,"TargetType":0,"TarAtrId":0,"Des":"特殊词条"},
 ]}

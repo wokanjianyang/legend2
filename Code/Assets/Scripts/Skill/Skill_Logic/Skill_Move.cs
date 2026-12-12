@@ -27,17 +27,17 @@ namespace Game
                 Content = SkillPanel.Config.Name
             });
 
-            bool isLoss = this.SelfPlayer.HP < this.SelfPlayer.AttributeBonus.CalBattleTotalAttr(AttributeEnum.HP); //是否损失了血量
+            //bool isLoss = this.SelfPlayer.HP < this.SelfPlayer.AttributeBonus.CalBattleTotalAttr(AttributeEnum.HP); //是否损失了血量
 
-            //是否被控制？
-            if (this.SelfPlayer.GetIsPause() || isLoss)
-            {
-                RandomTransport();
-            }
+            ////是否被控制？
+            //if (this.SelfPlayer.GetIsPause() || isLoss)
+            //{
+            //    RandomTransport();
+            //}
 
             //RandomTransport();
 
-            this.SelfPlayer.ClearEnemy();
+            //this.SelfPlayer.ClearEnemy();
 
             //对自己加属性Buff
             //先行特效

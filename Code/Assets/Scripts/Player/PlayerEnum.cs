@@ -83,6 +83,8 @@ namespace Game
         WeaponLimit = 121, //神兵上限
         EquipSpeLimit = 122, //神兵上限
         ReformLimit = 123, //改造上限
+        SoulBoneLimit = 124, //魂环上限
+
         //------------------加成------------------------------
         IncreaHp = 1001, //生命加成
         IncreaDef = 1002,//防御加成
@@ -163,6 +165,8 @@ namespace Game
         SoulRingLevel = 20006, //魂环额外等级
         WingIncrea = 20007, //翅膀基础属性百分比
         WingLevel = 20008, //翅膀额外等级
+        SoulBoneIncrea = 20009, //魂骨额外等级
+        SoulBoneLevel = 20010, //魂骨基础属性百分比
 
         PetTrait1 = 24001, //1号位宠物特性1级
         PetTrait2 = 24002, //2号位宠物特性1级

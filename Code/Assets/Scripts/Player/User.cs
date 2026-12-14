@@ -1850,6 +1850,11 @@ namespace Game
             return (int)this.MagicLevel.Data - 30 + (int)AttributeBonus.CalPanelAtr(AttributeEnum.SoulLimit);
         }
 
+        public int GetSoulBoneLimit()
+        {
+            return (int)this.MagicLevel.Data / 3 + (int)AttributeBonus.CalPanelAtr(AttributeEnum.SoulBoneLimit);
+        }
+
         public long GetSoulRingLevel(int sid)
         {
             if (!SoulRingData.ContainsKey(sid))

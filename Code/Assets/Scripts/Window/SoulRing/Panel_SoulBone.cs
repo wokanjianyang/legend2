@@ -75,11 +75,11 @@ public class Panel_SoulBone : MonoBehaviour
         SoulBoneConfig config = currentItem.Config;
         this.CurrentConfig = config;
 
-        long currentLevel = user.GetSoulRingLevel(config.Id);
-        int exLevel = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulRingLevel);
-        int exPercent = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulRingIncrea);
+        long currentLevel = user.GetSoulBoneLevel(config.Id);
+        int exLevel = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulBoneLevel);
+        int exPercent = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulBoneIncrea);
 
-        long maxRingLevel = user.GetSoulRingLimit();
+        long maxLevel = user.GetSoulBoneLimit();
 
         currentItem.SetContent(currentLevel + exLevel);
 
@@ -128,16 +128,16 @@ public class Panel_SoulBone : MonoBehaviour
 
         string color = total >= needNumber ? "#FFFF00" : "#FF0000";
 
-        if (currentLevel < maxRingLevel)
+        if (currentLevel < maxLevel)
         {
-            Txt_Fee.text = string.Format("消耗{4}<color={0}>{1}</color> /{2} (满级：{3})", color, total, needNumber, maxRingLevel, config.Name);
+            Txt_Fee.text = string.Format("消耗{4}<color={0}>{1}</color> /{2} (满级：{3})", color, total, needNumber, maxLevel, config.Name);
         }
         else
         {
             Txt_Fee.text = "已满级";
         }
 
-        if (total >= needNumber && currentLevel < maxRingLevel)
+        if (total >= needNumber && currentLevel < maxLevel)
         {
             Btn_Ok.gameObject.SetActive(true);
         }
@@ -160,7 +160,7 @@ public class Panel_SoulBone : MonoBehaviour
         SoulBoneConfig config = currentItem.Config;
 
         User user = User_Data_Manager.Data;
-        long currentLevel = user.GetSoulRingLevel(config.Id);
+        long currentLevel = user.GetSoulBoneLevel(config.Id);
 
         long total = user.GetBagItemCount(config.ItemId);
         long needCount = GetNeedNumber(currentLevel);

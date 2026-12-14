@@ -44,10 +44,6 @@ namespace Game
 
     public partial class SoulBoneConfigCategory
     {
-        public SoulBoneConfig GetConfig(int sid, long level)
-        {
-            var config = this.list.Where(m => m.Sid == sid && m.StartLevel <= level && level <= m.EndLevel).FirstOrDefault();
-            return config;
-        }
+
     }
 }

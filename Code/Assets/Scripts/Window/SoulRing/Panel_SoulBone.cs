@@ -9,162 +9,165 @@ using UnityEngine.UI;
 
 public class Panel_SoulBone : MonoBehaviour
 {
-    public Text txt_Fee;
-    public Button Btn_Active;
+    public Transform Tf_Item_List;
+    private List<Item_SoulBone> items;
 
-    public Transform Tf_Ring;
-    public Transform Tf_Attr;
+    public Transform Tf_Atr_List;
+    private List<Forge_Atr_Item> AtrList;
 
-    private List<Toggle> RingList;
-    private List<Forge_Atr_Item> AttrList;
+    public Transform Tf_Akt_Lp_List;
+    private List<Item_Atr_Loop> LpAtrList;
 
-    private int Sid = 0;
+    public Text txt_Level;
+    public Text Txt_Fee;
+
+    public Button Btn_Ok;
+
+    private SoulBoneConfig CurrentConfig = null;
+
+    private void Awake()
+    {
+        items = Tf_Item_List.GetComponentsInChildren<Item_SoulBone>().ToList();
+        AtrList = Tf_Atr_List.GetComponentsInChildren<Forge_Atr_Item>().ToList();
+        LpAtrList = Tf_Akt_Lp_List.GetComponentsInChildren<Item_Atr_Loop>().ToList();
+
+        Btn_Ok.onClick.AddListener(OnOk);
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        Btn_Active.onClick.AddListener(OnStrong);
+        this.Init();
 
-        RingList = Tf_Ring.GetComponentsInChildren<Toggle>().ToList();
-        AttrList = Tf_Attr.GetComponentsInChildren<Forge_Atr_Item>().ToList();
-
-        for (int i = 0; i < RingList.Count; i++)
+        for (int i = 0; i < items.Count; i++)
         {
-            int index = i + 1;
-
-            RingList[i].onValueChanged.AddListener((isOn) =>
+            var item = items[i];
+            items[i].toggle.onValueChanged.AddListener((isOn) =>
             {
-                if (isOn) { ShowSoulRing(index); }
+                ShowItem(item);
             });
         }
 
-        Init();
+        this.ShowItem(items[0]);
     }
+
+
 
     private void Init()
     {
-        User user = User_Data_Manager.Data;
+        ToggleGroup toggleGroup = Tf_Item_List.GetComponent<ToggleGroup>();
 
-        for (int i = 0; i < RingList.Count; i++)
+        List<SoulBoneConfig> configs = SoulBoneConfigCategory.Instance.GetAll().Select(m => m.Value).ToList();
+
+        for (int i = 0; i < items.Count; i++)
         {
-            int sid = i + 1;
+            SoulBoneConfig config = configs[i];
+            Item_SoulBone box = items[i];
 
-            if (user.SoulBoneData.TryGetValue(sid, out MagicData data)) //active
-            {
-                InitRing(sid, data.Data);
-            }
-            else
-            {
-                InitRing(sid, 0);
-            }
+            box.Init(toggleGroup, config);
         }
     }
 
-
-    private void InitRing(int sid, long level)
+    private void ShowItem(Item_SoulBone currentItem)
     {
-        Toggle ring = RingList[sid - 1];
-
-        //初始未选中,隐藏具体信息
-        for (int i = 0; i < AttrList.Count; i++)
-        {
-            AttrList[i].gameObject.SetActive(false);
-        }
-
-        Btn_Active.gameObject.SetActive(false);
-
-        Text[] txtList = ring.GetComponentsInChildren<Text>();
-
-        for (int i = 0; i < txtList.Length; i++)
-        {
-            if (txtList[i].name == "lb_Name")
-            {
-                SoulBoneConfig config = SoulBoneConfigCategory.Instance.Get(sid);
-                txtList[i].text = config.Name.Insert(2, "\n");
-            }
-            else
-            {
-                txtList[i].text = level + "";
-            }
-        }
-    }
-
-    private void ShowSoulRing(int sid)
-    {
-        this.Sid = sid;
-
         User user = User_Data_Manager.Data;
 
-        long currentLevel = user.GetSoulBoneLevel(sid);
-        long RingLevel = user.GetSoulRingLevel(sid);
+        SoulBoneConfig config = currentItem.Config;
+        this.CurrentConfig = config;
 
-        if (RingLevel == 0)
+        long currentLevel = user.GetSoulRingLevel(config.Id);
+        int exLevel = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulRingLevel);
+        int exPercent = (int)user.AttributeBonus.CalPanelAtr(AttributeEnum.SoulRingIncrea);
+
+        long maxRingLevel = user.GetSoulRingLimit();
+
+        currentItem.SetContent(currentLevel + exLevel);
+
+        if (exLevel > 0)
         {
-            txt_Fee.text = "请先激活对应魂环";
-            return;
-        }
-
-        InitRing(sid, currentLevel);
-
-        SoulBoneConfig config = SoulBoneConfigCategory.Instance.GetConfig(sid, currentLevel);
-
-        long materialCount = user.GetMaterialCount(config.ItemId);
-        long fee = 1;
-        ItemConfig itemConfig = ItemConfigCategory.Instance.Get(config.ItemId);
-
-        if (currentLevel >= RingLevel)
-        {
-            txt_Fee.text = "已满级";
+            this.txt_Level.text = string.Format("等级（Lv{0}+{1}）", currentLevel, exLevel);
         }
         else
         {
-            string color = materialCount >= fee ? "#FFFF00" : "#FF0000";
-            txt_Fee.text = string.Format("<color={0}>{1}</color>", color, itemConfig.Name + ":" + materialCount + "/ " + fee);
+            this.txt_Level.text = string.Format("等级（Lv{0}）", currentLevel);
         }
 
-        if (currentLevel >= RingLevel || materialCount < fee)
+        //attr
+        for (int i = 0; i < AtrList.Count; i++)
         {
-            Btn_Active.gameObject.SetActive(false);
-        }
-        else
-        {
-            Btn_Active.gameObject.SetActive(true);
-        }
-
-        //Attr
-        for (int i = 0; i < AttrList.Count; i++)
-        {
-            Forge_Atr_Item attrItem = AttrList[i];
-
-            if (i >= config.AttrIdList.Length)
+            if (i < config.AtrIdList.Length)
             {
-                attrItem.gameObject.SetActive(false);
+                AtrList[i].gameObject.SetActive(true);
+                AtrList[i].SetContent(config.AtrIdList[i], config.AtrVueList[i] * currentLevel, exPercent, config.AtrVueList[i]);
             }
             else
             {
-                int attrId = config.AttrIdList[i];
-                double baseValue = config.AttrValueList[i];
-
-                attrItem.gameObject.SetActive(true);
-
-                attrItem.SetContent(attrId, baseValue * currentLevel * RingLevel, baseValue * RingLevel);
+                AtrList[i].gameObject.SetActive(false);
             }
+        }
+
+        for (int i = 0; i < LpAtrList.Count; i++)
+        {
+            if (i < config.LpAtrIdList.Length)
+            {
+                int attrId = config.LpAtrIdList[i];
+                double atrVue = config.LpAtrVueList[i];
+                int rv = config.LpAtrVueRequire[i];
+
+                LpAtrList[i].SetContent(attrId, atrVue, rv, currentLevel + exLevel);
+                LpAtrList[i].gameObject.SetActive(true);
+            }
+            else
+            {
+                LpAtrList[i].gameObject.SetActive(false);
+            }
+        }
+
+        long total = user.GetBagItemCount(config.ItemId);
+        long needNumber = GetNeedNumber(currentLevel);
+
+        string color = total >= needNumber ? "#FFFF00" : "#FF0000";
+
+        if (currentLevel < maxRingLevel)
+        {
+            Txt_Fee.text = string.Format("消耗{4}<color={0}>{1}</color> /{2} (满级：{3})", color, total, needNumber, maxRingLevel, config.Name);
+        }
+        else
+        {
+            Txt_Fee.text = "已满级";
+        }
+
+        if (total >= needNumber && currentLevel < maxRingLevel)
+        {
+            Btn_Ok.gameObject.SetActive(true);
+        }
+        else
+        {
+            Btn_Ok.gameObject.SetActive(false);
         }
     }
 
-
-    public void OnStrong()
+    private long GetNeedNumber(long level)
     {
+        return 1;
+    }
+
+
+
+    public void OnOk()
+    {
+        Item_SoulBone currentItem = items.Where(m => m.toggle.isOn).FirstOrDefault();
+        SoulBoneConfig config = currentItem.Config;
+
         User user = User_Data_Manager.Data;
+        long currentLevel = user.GetSoulRingLevel(config.Id);
 
-        SoulBoneConfig config = SoulBoneConfigCategory.Instance.Get(this.Sid);
-        long materialCount = user.GetMaterialCount(config.ItemId);
+        long total = user.GetBagItemCount(config.ItemId);
+        long needCount = GetNeedNumber(currentLevel);
 
-        long fee = 1;
-
-        if (materialCount < fee)
+        if (total < needCount)
         {
-            GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "没有足够的材料", ToastType = ToastTypeEnum.Failure });
+            GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "魂骨数量不足", ToastType = ToastTypeEnum.Failure });
             return;
         }
 
@@ -172,13 +175,11 @@ public class Panel_SoulBone : MonoBehaviour
         {
             Type = ItemType.Material,
             ItemId = config.ItemId,
-            Quantity = fee
+            Quantity = needCount
         });
+        user.AddSoulBoneLevel(config.Sid);
 
-        user.AddSoulBoneLevel(Sid);
-
+        this.ShowItem(currentItem);
         GameProcessor.Inst.UpdateInfo();
-
-        ShowSoulRing(this.Sid);
     }
 }

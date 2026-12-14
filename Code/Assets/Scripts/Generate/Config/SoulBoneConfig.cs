@@ -84,20 +84,26 @@ namespace Game
 		/// <summary>Name</summary>
 		[ProtoMember(3)]
 		public string Name { get; set; }
-		/// <summary>StartLevel</summary>
+		/// <summary>AtrIdList</summary>
 		[ProtoMember(4)]
-		public int StartLevel { get; set; }
-		/// <summary>EndLevel</summary>
+		public int[] AtrIdList { get; set; }
+		/// <summary>AtrVueList</summary>
 		[ProtoMember(5)]
-		public int EndLevel { get; set; }
-		/// <summary>AttrIdList</summary>
+		public double[] AtrVueList { get; set; }
+		/// <summary>RequireList</summary>
 		[ProtoMember(6)]
-		public int[] AttrIdList { get; set; }
-		/// <summary>AttrValueList</summary>
+		public int[] RequireList { get; set; }
+		/// <summary>LpAtrIdList</summary>
 		[ProtoMember(7)]
-		public double[] AttrValueList { get; set; }
-		/// <summary>ItemId</summary>
+		public int[] LpAtrIdList { get; set; }
+		/// <summary>LpAtrVueList</summary>
 		[ProtoMember(8)]
+		public double[] LpAtrVueList { get; set; }
+		/// <summary>LpAtrVueRequire</summary>
+		[ProtoMember(9)]
+		public int[] LpAtrVueRequire { get; set; }
+		/// <summary>ItemId</summary>
+		[ProtoMember(10)]
 		public int ItemId { get; set; }
 
 	}

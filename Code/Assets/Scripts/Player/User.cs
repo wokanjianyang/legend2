@@ -595,6 +595,24 @@ namespace Game
                 }
             }
 
+            //魂骨
+            foreach (var sp in SoulBoneData)
+            {
+                int extend = (int)this.AttributeBonus.CalPanelAtr(AttributeEnum.SoulBoneLevel);
+                int exPer = (int)this.AttributeBonus.CalPanelAtr(AttributeEnum.SoulBoneIncrea);
+                int sl = (int)sp.Value.Data + extend;
+                if (sl > 0)
+                {
+                    SoulBoneConfig config = SoulBoneConfigCategory.Instance.Get(sp.Key);
+
+                    Dictionary<int, double> attrList = config.GetTotalAtrList(sl, exPer);
+                    foreach (var al in attrList)
+                    {
+                        AttributeBonus.SetAttr((AttributeEnum)(al.Key), attrKey++, al.Value);
+                    }
+                }
+            }
+
             //翅膀
             foreach (var sp in WingDict)
             {

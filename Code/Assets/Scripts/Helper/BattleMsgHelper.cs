@@ -60,7 +60,7 @@ namespace Game
 
             if (exp > 0)
             {
-                drops += ",经验+" + StringHelper.FormatNumber(exp);
+                drops += "经验+" + StringHelper.FormatNumber(exp);
             }
 
             if (gold > 0)

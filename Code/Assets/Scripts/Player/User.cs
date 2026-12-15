@@ -1996,6 +1996,12 @@ namespace Game
             HalidomData[id].Data++;
         }
 
+        public int GetFashionMaxLevel()
+        {
+            int maxLevel = 2 + (int)AttributeBonus.CalPanelAtr(AttributeEnum.FashionLimit);
+            return maxLevel;
+        }
+
         public long GetFashionLevel(int id)
         {
             if (!FashionData.ContainsKey(id))
@@ -2158,13 +2164,6 @@ namespace Game
             }
 
             return cardList;
-        }
-
-        public bool CheckKeepSkill(int skillId, int skillLayer)
-        {
-            int c = this.SkillList.Where(m => (m.SkillId == skillId || m.SkillConfig.SkillLayer == skillLayer) && m.Recovery).Count();
-
-            return c > 0;
         }
 
         private long GetRecordMax(int key)

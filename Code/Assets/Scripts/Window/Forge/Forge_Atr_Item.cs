@@ -45,10 +45,12 @@ namespace Game
                 }
 
                 this.Txt_Attr.text = attrText;
+                this.Txt_Attr.gameObject.SetActive(true);
             }
             else
             {
                 this.Txt_Attr.text = "";
+                this.Txt_Attr.gameObject.SetActive(false);
             }
 
             if (attrRise > 0)

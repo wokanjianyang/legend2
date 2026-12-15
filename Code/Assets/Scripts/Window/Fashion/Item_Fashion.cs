@@ -12,8 +12,10 @@ public class Item_Fashion : MonoBehaviour
     public Image Icon;
     public Text Txt_Name;
 
+    public Text Txt_Level;
+
     public Transform Tf_Attr;
-    private List<Item_Attr> AttrList;
+    private List<Forge_Atr_Item> AttrList;
 
     public Text Txt_Fee;
     public Text Txt_Attr_Active;
@@ -29,7 +31,7 @@ public class Item_Fashion : MonoBehaviour
         Btn_Active.onClick.AddListener(OnActive);
         Btn_Up.onClick.AddListener(OnUp);
 
-        AttrList = Tf_Attr.GetComponentsInChildren<Item_Attr>().ToList();
+        AttrList = Tf_Attr.GetComponentsInChildren<Forge_Atr_Item>().ToList();
     }
 
     // Update is called once per frame
@@ -55,13 +57,18 @@ public class Item_Fashion : MonoBehaviour
             return;
         }
 
+        User user = User_Data_Manager.Data;
+        long fashionLevel = user.GetFashionLevel(this.Config.Id);
+
         for (int i = 0; i < AttrList.Count; i++)
         {
-            Item_Attr item = AttrList[i];
+            Forge_Atr_Item item = AttrList[i];
             if (i < Config.AttrIdList.Length)
             {
                 item.gameObject.SetActive(true);
-                item.SetContent(this.Config.AttrIdList[i], this.Config.AttrValueList[i]);
+
+                double atrVue = this.Config.AttrValueList[i];
+                item.SetContent(this.Config.AttrIdList[i], atrVue * fashionLevel, atrVue);
             }
             else
             {
@@ -71,28 +78,19 @@ public class Item_Fashion : MonoBehaviour
 
         Txt_Attr_Active.text = "出战属性：" + StringHelper.FormatAttrText(this.Config.UpAttrId, this.Config.UpAttrValue);
 
-        User user = User_Data_Manager.Data;
 
-        long fashionLevel = user.GetFashionLevel(this.Config.Id);
+        int maxLevel = user.GetFashionMaxLevel();
 
-        if (fashionLevel > 0)
+        Txt_Level.text = string.Format("Lv.{0}（Max:{1}）", fashionLevel, maxLevel);
+
+        if (fashionLevel >= maxLevel)
         {
             Btn_Active.gameObject.SetActive(false);
-
-            if (this.Config.Id == user.FashionUpId)
-            {
-                Btn_Up.gameObject.SetActive(false);
-            }
-            else
-            {
-                Btn_Up.gameObject.SetActive(true);
-            }
             Txt_Fee.gameObject.SetActive(false);
         }
         else
         {
             Btn_Active.gameObject.SetActive(true);
-            Btn_Up.gameObject.SetActive(false);
             Txt_Fee.gameObject.SetActive(true);
 
             ItemConfig itemConfig = ItemConfigCategory.Instance.Get(this.Config.ItemId);
@@ -103,6 +101,18 @@ public class Item_Fashion : MonoBehaviour
 
             Txt_Fee.text = string.Format("{3}：<color={0}>{1}/{2}</color>", color, materialCount, fee, itemConfig.Name);
         }
+
+        if (fashionLevel > 0)
+        {
+            if (this.Config.Id == user.FashionUpId)
+            {
+                Btn_Up.gameObject.SetActive(false);
+            }
+            else
+            {
+                Btn_Up.gameObject.SetActive(true);
+            }
+        }
     }
 
     private void OnActive()
@@ -112,9 +122,11 @@ public class Item_Fashion : MonoBehaviour
         User user = User_Data_Manager.Data;
         long fashionLevel = user.GetFashionLevel(Config.Id);
 
-        if (fashionLevel > 0)
+        int maxLevel = user.GetFashionMaxLevel();
+
+        if (fashionLevel >= maxLevel)
         {
-            GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "已经激活了", ToastType = ToastTypeEnum.Failure });
+            GameProcessor.Inst.EventCenter.Raise(new ShowGameMsgEvent() { Content = "已经满级了", ToastType = ToastTypeEnum.Failure });
             return;
         }
 

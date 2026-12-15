@@ -39,8 +39,8 @@ namespace Game
 
             Tg_Recovery.onValueChanged.AddListener((isOn) =>
             {
-                SkillData sd = User_Data_Manager.Data.SkillList.Where(m => m.SkillId == this.SkillPanel.SkillId).FirstOrDefault();
-                sd.Recovery = isOn;
+                User user = User_Data_Manager.Data;
+                user.RecoverySet.SkillDict[SkillPanel.SkillId] = isOn;
             });
 
 
@@ -85,7 +85,8 @@ namespace Game
             //}
             SkillData sd = user.SkillList.Where(m => m.SkillId == SkillPanel.SkillId).FirstOrDefault();
 
-            Tg_Recovery.isOn = sd.Recovery;
+            user.RecoverySet.SkillDict.TryGetValue(SkillPanel.SkillId, out bool sc);
+            Tg_Recovery.isOn = sc;
 
             this.Txt_Level.text = string.Format("LV:{0} (上限:{1})", SkillPanel.Level, limitLevel);
             //this.Txt_Level.text = string.Format("LV:{0} (预览)", SkillPanel.Level);

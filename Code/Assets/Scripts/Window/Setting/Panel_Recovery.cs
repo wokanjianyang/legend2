@@ -26,6 +26,8 @@ namespace Game
         public InputField if_DropQuality;
         public InputField if_Sk;
         public InputField if_Mul;
+        public InputField if_Crit;
+        public InputField if_Skl;
 
         public Dropdown Dp_Equip_Base;
 
@@ -150,6 +152,9 @@ namespace Game
             if_Sk.text = setting.SkLevel.ToString();
             if_Mul.text = setting.MulTotal.ToString();
 
+            if_Crit.text = setting.Crit.ToString();
+            if_Skl.text = setting.Skl.ToString();
+
             if_EquipLevel.text = setting.EquipLevel.ToString();
 
             //图鉴
@@ -221,6 +226,12 @@ namespace Game
 
             int.TryParse(if_Mul.text, out int ml);
             setting.MulTotal = ml;
+
+            int.TryParse(if_Crit.text, out int crit);
+            setting.Crit = crit;
+
+            int.TryParse(if_Skl.text, out int skl);
+            setting.Skl = skl;
 
             int.TryParse(if_EquipLevel.text, out int equipLevel);
             setting.EquipLevel = equipLevel;

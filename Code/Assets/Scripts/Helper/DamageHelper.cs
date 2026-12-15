@@ -137,6 +137,14 @@ namespace Game
                 atk = atk / mdr;
             }
 
+            //绝对减伤
+            double protect = eyAb.CalBattleTotalAttr(AttributeEnum.Protect);
+            if (protect > 0)
+            {
+                protect = Math.Min(100, protect);
+                atk *= (100.0 - protect) / 100.0;
+            }
+
             //Debug.Log("attack:" + StringHelper.FormatNumber(attack));
 
             dr.Damage = Math.Max(1, atk);             //强制最少1点伤害

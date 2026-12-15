@@ -83,8 +83,8 @@ namespace Game
         WeaponLimit = 121, //神兵上限
         EquipSpeLimit = 122, //神兵上限
         ReformLimit = 123, //改造上限
-        SoulBoneLimit = 124, //魂环上限
-
+        SoulBoneLimit = 124, //魂骨上限
+        FashionLimit = 125, //皮肤上限
         //------------------加成------------------------------
         IncreaHp = 1001, //生命加成
         IncreaDef = 1002,//防御加成

@@ -35,8 +35,13 @@ namespace Game
 
         public int MulTotal { get; set; } = 0;
 
+        public int Crit { get; set; } = 0;
+
+        public int Skl { get; set; } = 0;
+
         public Dictionary<int, bool> EquipRole { get; private set; } = new Dictionary<int, bool>();
 
+        public Dictionary<int, bool> SkillDict { get; private set; } = new Dictionary<int, bool>();
 
         //Í¼¼ø
         public int CardEquipLevel { get; set; } = 0;
@@ -225,6 +230,31 @@ namespace Game
                             }
                         }
 
+                        if (Crit > 0)
+                        {
+                            long critTotal = equip.AttrEntryList.Where(m => m.Key == (int)AttributeEnum.CritRate).Select(m => m.Value).Sum();
+                            if (critTotal >= Crit)
+                            {
+                                item.IsKeep = true;
+                                return false;
+                            }
+                        }
+
+                        if (Skl > 0)
+                        {
+                            foreach (var sp in equip.AttrEntryList)
+                            {
+                                if (sp.Key >= 21001 && sp.Key <= 23099 && sp.Value >= Skl)
+                                {
+                                    int skillId = sp.Key - 20000;
+                                    if (SkillDict.ContainsKey(skillId) && SkillDict[skillId])
+                                    {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+
                         if (equip.SkillSuitConfig != null)
                         {
                             if (item.GetRequired() >= EquipLevel && keepSkill)
@@ -327,6 +357,16 @@ namespace Game
             }
 
             return false;
+        }
+
+        public bool isSkillRecovery(int skillId)
+        {
+            if (!SkillDict.ContainsKey(skillId))
+            {
+                return false;
+            }
+
+            return SkillDict[skillId];
         }
     }
 

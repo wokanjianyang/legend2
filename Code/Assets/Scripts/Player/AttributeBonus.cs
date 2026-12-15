@@ -131,6 +131,7 @@ namespace Game
                 case AttributeEnum.DecreRestore:
                 case AttributeEnum.RestoreIncrea:
                 case AttributeEnum.ShieldRise:
+                case AttributeEnum.Protect:
                     total = CalBattleSingleAdd(attrType);
                     break;
                 case AttributeEnum.MulDamageIncrea:

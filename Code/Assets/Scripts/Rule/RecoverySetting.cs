@@ -249,7 +249,8 @@ namespace Game
                                     int skillId = sp.Key - 20000;
                                     if (SkillDict.ContainsKey(skillId) && SkillDict[skillId])
                                     {
-                                        return true;
+                                        item.IsKeep = true;
+                                        return false;
                                     }
                                 }
                             }

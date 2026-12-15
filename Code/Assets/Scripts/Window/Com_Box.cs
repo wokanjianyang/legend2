@@ -188,7 +188,7 @@ namespace Game
                 if (item.Item.GetItemType() == ItemType.Equip)
                 {
                     Equip equip = item.Item as Equip;
-                    if (equip.Part > 10 && equip.Part < 20)
+                    if (equip.Config.Cycle == 10)
                     {
                         item.Item.IsNew = false;
                         return;
